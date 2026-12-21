@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Hora do Jogo</title>
-<meta name="claude:search" content="Quatro jogos de palavras em português, escolhidos numa tela inicial: Caixote (ligar letras em forma de fruta), Melancia (roda de letras com palavras cruzadas, arrastando o dedo), Caça-palavras e Beira-mar (peças com pontos numa praia, palavras em pirâmide, letras falsas e fases de vários temas). Com moedas, dicas, fases e criação de fases no Caixote. Gênero: anagrama, cruzadinha, word game.">
+<meta name="claude:search" content="Quatro jogos de palavras em português, escolhidos numa tela inicial: Caixote (ligar letras em forma de fruta), Melancia (roda de letras com palavras cruzadas, arrastando o dedo), Caça-palavras e Beira-mar (peças numa praia que mostram quantas vezes serão usadas e somem ao chegar a zero, palavras em pirâmide e fases de vários temas). Com moedas, dicas, fases e criação de fases no Caixote. Gênero: anagrama, cruzadinha, word game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -138,7 +138,7 @@ body[data-v=mar]{background:linear-gradient(light-dark(#0e7f97,#06384a),light-da
 <section id="mar" hidden><main><h2 id="mname" class="nm"></h2><div id="pyr"></div><div class="say" role="status"></div>
 <div id="mword" class="pill t"></div>
 <div id="tiles" role="application" aria-label="Peças de letras: arraste o dedo por elas, ou digite no teclado e aperte Enter"></div>
-<div class="acts"><button id="mmix">Embaralhar</button><button id="mhint" class="red">Dica <span class="pr">15</span></button><button id="mclear" class="alt">Limpar <span class="pr">30</span></button></div></main></section>
+<div class="acts"><button id="mmix">Embaralhar</button><button id="mhint" class="red">Dica <span class="pr">15</span></button></div></main></section>
 <section id="caca" hidden><main><h2 id="cname" class="nm"></h2><div id="soup"></div><div class="say" role="status"></div><div id="list"></div>
 <div class="acts"><button id="cnew">Nova grade</button><button id="chint" class="red">Dica <span class="pr">15</span></button></div></main></section>
 </div>
@@ -421,49 +421,75 @@ const MAR=[
 ['Domingo','DOMINGO','AR','DONO MODO GOMO DOMINGO']];
 const PTS={};[['AEIOSRTNLU',1],['CDMP',2],['BGV',3],['FH',4],['JQXZ',8]].forEach(([l,v])=>[...l].forEach(c=>PTS[c]=v));
 let M,mk,mt=[],ms=[],md=false,mmv=false;
-// Grade de 4 colunas: só dá para ligar peças vizinhas (lado, cima, baixo ou diagonal).
-const MC=4,nb=(a,b)=>a!==b&&Math.abs(a%MC-b%MC)<=1&&Math.abs((a/MC|0)-(b/MC|0))<=1;
+// Grade de 4 colunas: só dá para ligar peças vizinhas para os lados, para cima ou para baixo (sem diagonal).
+const MC=4,nb=(a,b)=>Math.abs(a%MC-b%MC)+Math.abs((a/MC|0)-(b/MC|0))===1;
 function trace(w,g){const used=new Set(),go=(j,p)=>{if(j===w.length)return true;for(let i=0;i<g.length;i++)if(g[i]&&g[i].c===w[j]&&!used.has(i)&&(p<0||nb(p,i))){used.add(i);if(go(j+1,i))return true;used.delete(i)}return false};return go(0,-1)}
-// Monta uma grade em que todas as palavras que faltam podem ser formadas só com peças vizinhas:
-// encaixa cada palavra (da maior para a menor) aproveitando letras que já estão na grade.
-function mlay(l,need){const fake=S.m.clear[mk]?[]:[...l[2]],real=[...l[1]],ws=[...need].sort((a,b)=>b.length-a.length);
-  for(const N of[12,16]){for(let t=0;t<600;t++){const g=Array(N).fill(null);let ok=true;
-    for(const w of ws){if(trace(w,g))continue;const used=new Set(),put=[];
+// Monta a grade encaixando cada palavra (da maior para a menor) por um caminho de peças vizinhas,
+// aproveitando letras que já estão lá. O número de cada peça (n) é quantas vezes ela vai ser usada.
+let mid=Date.now()%1e6;
+// Para manter a dificuldade: recusa grades em que uma palavra aparece reta, pronta para ler
+function easy(g,ws){const R=g.length/MC,lines=[];for(let y=0;y<R;y++)lines.push(g.slice(y*MC,y*MC+MC));for(let c=0;c<MC;c++)lines.push([...Array(R)].map((_,y)=>g[y*MC+c]));
+  const txt=lines.map(l=>l.map(t=>t?t.c:'.').join(''));return ws.some(w=>w.length>2&&txt.some(t=>t.includes(w)))}
+function mlay(l,need){const ws=[...need].sort((a,b)=>b.length-a.length);
+  for(const N of[12,16,20]){for(let t=0;t<700;t++){const g=Array(N).fill(null);let ok=true;
+    for(const w of ws){const used=new Set(),put=[];
       const go=(j,p)=>{if(j===w.length)return true;const c=mix([...g.keys()]).sort((x,y)=>(g[y]?.c===w[j])-(g[x]?.c===w[j]));
         for(const i of c)if(!used.has(i)&&(p<0||nb(p,i))&&(!g[i]||g[i].c===w[j])){used.add(i);put.push(i);if(go(j+1,i))return true;used.delete(i);put.pop()}return false};
-      if(!go(0,-1)){ok=false;break}put.forEach((i,j)=>g[i]||(g[i]={c:w[j]}))}
-    const free=g.map((x,i)=>x?-1:i).filter(i=>i>=0);if(!ok||free.length<fake.length||N-free.length>12)continue;
-    mix(free).forEach((i,j)=>g[i]=j<fake.length?{c:fake[j],f:1}:null);
-    if(N>12&&!g.slice(12).some(Boolean))g.length=12;return g}}
-  return mix([...real.map(c=>({c})),...fake.map(c=>({c,f:1}))])}
+      if(!go(0,-1)){ok=false;break}put.forEach((i,j)=>{g[i]=g[i]||{c:w[j],n:0,id:mid++};g[i].n++})}
+    if(!ok)continue;const f=mgrav(g);if(t<500&&easy(f,ws)||!mplan(ws,f,i=>f[i].n))continue;return f}}
+  return mix([...l[1]].map(c=>({c,n:1,id:mid++})))}
+// Distribui as palavras que faltam em caminhos, sem passar do limite de usos de cada peça (cap)
+function mplan(ws,g,cap){ws=[...ws].sort((a,b)=>b.length-a.length);const use=new Map(),out=[];let steps=0;
+  const word=k=>{if(k===ws.length)return true;const w=ws[k],used=new Set(),path=[];
+    const go=(j,p)=>{if(++steps>30000)return false;if(j===w.length){out.push([...path]);if(word(k+1))return true;out.pop();return false}
+      for(let i=0;i<g.length;i++)if(g[i]&&g[i].c===w[j]&&!used.has(i)&&(p<0||nb(p,i))&&(use.get(i)||0)<cap(i)){used.add(i);path.push(i);use.set(i,(use.get(i)||0)+1);
+        if(go(j+1,i))return true;use.set(i,use.get(i)-1);used.delete(i);path.pop()}return false};
+    return go(0,-1)};
+  return word(0)?out:null}
+// Gravidade: as peças descem em cada coluna para ocupar os espaços; linhas vazias de cima saem
+function mgrav(g){const R=g.length/MC,o=Array(g.length).fill(null);
+  for(let c=0;c<MC;c++){let r=R-1;for(let y=R-1;y>=0;y--){const t=g[y*MC+c];if(t){o[r*MC+c]=t;r--}}}
+  while(o.length>MC&&!o.slice(0,MC).some(Boolean))o.splice(0,MC);return o}
+// Depois de uma palavra: gasta as peças do caminho, tira as que zeraram, faz as de cima descerem
+// e refaz a conta de usos de cada peça para as palavras que faltam
+function mtake(p){p.forEach(i=>mt[i]&&mt[i].n--);const need=mneed();
+  for(let k=0;k<4;k++){const left=mt.map(t=>t&&t.n>0?t:null),fall=mgrav(left);if(!need.length){mt=fall;break}
+    // prefere a grade com as peças descidas; se isso separar letras de uma palavra, fica sem descer
+    let pl;for(const g of[fall,left]){mt=g;pl=mplan(need,g,i=>g[i].n)||mplan(need,g,()=>99);if(pl)break}
+    if(!pl){mt=mlay(MAR[S.m.cur],need);break}
+    mt.forEach(t=>t&&(t.n=0));pl.flat().forEach(i=>mt[i].n++);if(mt.every(t=>!t||t.n>0))break}
+  mlays()[mk]=mt}
 const mneed=()=>M.ws.map(norm).filter(w=>!mf().includes(w)),mlays=()=>S.m.lay||(S.m.lay={});
 const mf=()=>S.m.found[mk]||(S.m.found[mk]=[]),mtp=()=>S.m.tip[mk]||(S.m.tip[mk]={});
 function mload(i){
   if(!MAR[i])i=0;S.m.cur=i;const l=MAR[i];mk='m|'+l[0];M={ws:l[3].split(' ').sort((a,b)=>a.length-b.length)};
   if(M.ws.every(w=>mf().includes(norm(w)))){delete S.m.found[mk];delete S.m.tip[mk];delete S.m.clear[mk];delete mlays()[mk]}
-  mt=mlays()[mk]||(mlays()[mk]=mlay(l,mneed()));ms=[];
-  $('mname').textContent=`Fase ${i+1}: ${l[0]}`;save();mdraw();mtiles();if(view==='mar')say('Ligue letras vizinhas')}
+  const sv=mlays()[mk];mt=sv&&sv.every(t=>!t||t.n>0&&t.id!=null)?sv:(mlays()[mk]=mlay(l,mneed()));ms=[];
+  $('mname').textContent=`Fase ${i+1}: ${l[0]}`;save();mdraw();mtiles();if(view==='mar')say('Ligue letras vizinhas, sem diagonal')}
 function mdraw(){
-  coins();$('mclear').disabled=S.coins<30||!mt.some(t=>t&&t.f);const W=$('pyr').clientWidth,H=$('pyr').clientHeight;if(!W)return;
+  coins();const W=$('pyr').clientWidth,H=$('pyr').clientHeight;if(!W)return;
   const n=M.ws.length,L=M.ws[n-1].length,sz=Math.max(14,Math.floor(Math.min(48,W/L-5,(H-8)/n-6)));$('pyr').style.setProperty('--s',sz+'px');
   $('pyr').innerHTML=M.ws.map(w=>{const k=norm(w),ok=mf().includes(k),o=mtp()[k]||0;return `<div class="row t${ok?' ok':''}" role="img" aria-label="${ok?w:w.length+' letras'}">${[...w].map((ch,i)=>`<i style="--i:${i}">${ok||i<o?ch:''}</i>`).join('')}</div>`}).join('')}
-function mtiles(){$('tiles').innerHTML='<svg><polyline fill="none" stroke="#ffd457" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>'+mt.map((t,i)=>t?`<button class="tl t" data-i="${i}">${t.c}<small>${PTS[t.c]||1}</small></button>`:'<span></span>').join('');mmark()}
+function mtiles(){const R=Math.ceil(mt.length/MC);$('tiles').style.width=`min(100%,400px,${[0,40,40,40,34,28][R]||28}vh)`;const old={};$('tiles').querySelectorAll('.tl').forEach(e=>old[e.dataset.id]=e.getBoundingClientRect());$('tiles').innerHTML='<svg><polyline fill="none" stroke="#ffd457" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>'+mt.map((t,i)=>t?`<button class="tl t" data-i="${i}" data-id="${t.id}">${t.c}<small>${t.n}</small></button>`:'<span></span>').join('');mmark();
+  $('tiles').querySelectorAll('.tl').forEach(e=>{const o=old[e.dataset.id];if(!o)return;const n=e.getBoundingClientRect(),dx=o.left-n.left,dy=o.top-n.top;if(!dx&&!dy)return;
+    e.style.transition='none';e.style.transform=`translate(${dx}px,${dy}px)`;requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.transition='transform .35s cubic-bezier(.3,1.4,.5,1)';e.style.transform=''}))})}
 function mmark(){const b=[];$('tiles').querySelectorAll('.tl').forEach(e=>{const i=+e.dataset.i;b[i]=e;e.classList.toggle('on',ms.includes(i));e.setAttribute('aria-pressed',ms.includes(i))});$('mword').textContent=ms.map(i=>mt[i].c).join('');
   $('tiles').querySelector('polyline').setAttribute('points',ms.map(i=>`${b[i].offsetLeft+b[i].offsetWidth/2},${b[i].offsetTop+b[i].offsetHeight/2}`).join(' '))}
 function madd(i){ms.push(i);beep(330+ms.length*55);mmark()}
 function mend(){save();mdraw();if(M.ws.every(w=>mf().includes(norm(w))))win(mk,(S.m.cur+1)%MAR.length,mload)}
 function msend(){
-  const k=ms.map(i=>mt[i].c).join('');ms=[];mmark();if(k.length<2)return;
-  const w=M.ws.find(w=>norm(w)===k);
+  const ms0=[...ms],k=ms.map(i=>mt[i].c).join('');ms=[];mmark();if(k.length<2)return;
+  const w=M.ws.find(w=>norm(w)===k),path=ms0;
   if(w&&mf().includes(k))say('Essa você já achou');
-  else if(w){const v=S.done.includes(mk)?0:[...k].slice(mtp()[k]||0).reduce((a,c)=>a+(PTS[c]||1),0);mf().push(k);S.coins+=v;say(v?`Boa! +${v} moedas`:'Boa!');if(v)fly('+'+v);beep(523,659,784);mend()}
+  else if(w){const v=S.done.includes(mk)?0:[...k].slice(mtp()[k]||0).reduce((a,c)=>a+(PTS[c]||1),0);mf().push(k);if(path.length===k.length)mtake(path);mtiles();S.coins+=v;say(v?`Boa! +${v} moedas`:'Boa!');if(v)fly('+'+v);beep(523,659,784);mend()}
   else if(EXTRA.has(k)){const b=S.bonus[mk]||(S.bonus[mk]=[]);if(b.includes(k))say('Extra já contada');else{b.push(k);S.coins+=5;say('Palavra extra! +5 moedas');fly('+5');beep(659,880);save();mdraw()}}
   else{say(k+' não está na lista');beep(180,140)}}
 // Arraste o dedo pelas peças: a palavra entra sozinha quando está certa
-$('tiles').addEventListener('pointerdown',e=>{const b=e.target.closest('.tl');if(!b)return;e.preventDefault();const i=+b.dataset.i;md=true;mmv=false;
+$('tiles').addEventListener('pointerdown',e=>{const B=$('tiles').getBoundingClientRect(),x=e.clientX-B.left,y=e.clientY-B.top,b=[...$('tiles').querySelectorAll('.tl')].find(t=>x>=t.offsetLeft&&x<=t.offsetLeft+t.offsetWidth&&y>=t.offsetTop&&y<=t.offsetTop+t.offsetHeight);if(!b)return;e.preventDefault();const i=+b.dataset.i;md=true;mmv=false;
   if(ms[ms.length-1]===i){ms.pop();mmark();md=false}else if(!ms.includes(i)){if(ms.length&&!nb(ms[ms.length-1],i))ms=[];madd(i);mauto()}});
-addEventListener('pointermove',e=>{if(!md)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('#tiles .tl');if(!el)return;
-  const q=el.getBoundingClientRect();if(Math.hypot(e.clientX-q.left-q.width/2,e.clientY-q.top-q.height/2)>q.width*.34)return;const i=+el.dataset.i;
+// Usa a posição final de cada peça (mesmo durante a animação de queda)
+addEventListener('pointermove',e=>{if(!md)return;const B=$('tiles').getBoundingClientRect(),x=e.clientX-B.left,y=e.clientY-B.top;
+  const el=[...$('tiles').querySelectorAll('.tl')].find(t=>Math.hypot(x-t.offsetLeft-t.offsetWidth/2,y-t.offsetTop-t.offsetHeight/2)<t.offsetWidth*.34);if(!el)return;const i=+el.dataset.i;
   if(ms.length>1&&ms[ms.length-2]===i){ms.pop();mmv=true;mmark()}else if(!ms.includes(i)&&nb(ms[ms.length-1],i)){mmv=true;madd(i);mauto()}});
 addEventListener('pointerup',()=>{if(md&&mmv&&ms.length)msend();md=false});
 addEventListener('pointercancel',()=>{if(md){md=false;ms=[];mmark()}});
@@ -475,8 +501,7 @@ addEventListener('keydown',e=>{if(view!=='mar'||document.querySelector('dialog[o
   else if(e.key.length===1){const k=norm(e.key),ok=(t,j)=>t&&t.c===k&&!ms.includes(j);let i=mt.findIndex((t,j)=>ok(t,j)&&ms.length&&nb(ms[ms.length-1],j));if(i<0)i=mt.findIndex(ok);if(i>=0){madd(i);mauto()}}});
 $('mmix').onclick=()=>{ms=[];mt=mlays()[mk]=mlay(MAR[S.m.cur],mneed());save();mtiles();beep(300,400)};
 $('mhint').onclick=()=>{const w=M.ws.find(w=>!mf().includes(norm(w)));if(!w||S.coins<15)return;const k=norm(w),o=mtp();S.coins-=15;o[k]=(o[k]||0)+1;
-  if(o[k]>=k.length){mf().push(k);say('Palavra completa: −15 moedas')}else say('Letra revelada: −15 moedas');beep(440,554);fly('−15');mend()};
-$('mclear').onclick=()=>{if(S.coins<30||!mt.some(t=>t&&t.f))return;S.coins-=30;S.m.clear[mk]=1;mt=mlays()[mk]=mt.map(t=>t&&t.f?null:t);ms=[];mtiles();say('Letras falsas removidas: −30 moedas');fly('−30');beep(300,500,700);save();mdraw()};
+  if(o[k]>=k.length){mf().push(k);mtake([]);mtiles();say('Palavra completa: −15 moedas')}else say('Letra revelada: −15 moedas');beep(440,554);fly('−15');mend()};
 
 // ===== TELAS
 function show(){
