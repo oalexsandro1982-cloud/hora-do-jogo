@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Hora do Jogo</title>
-<meta name="claude:search" content="Quatro jogos de palavras em português, escolhidos numa tela inicial: Caixote (ligar letras em forma de fruta), Melancia (roda de letras com palavras cruzadas, arrastando o dedo), Caça-palavras e Beira-mar (peças numa praia que mostram quantas vezes serão usadas e somem ao chegar a zero, palavras em pirâmide e fases de vários temas). Com moedas, dicas, fases e criação de fases no Caixote. Gênero: anagrama, cruzadinha, word game.">
+<meta name="claude:search" content="Quatro jogos de palavras em português, escolhidos numa tela inicial: Caixote (ligar letras em forma de fruta), Melancia (roda de letras com palavras cruzadas, arrastando o dedo), Caça-palavras e Beira-mar (peças numa praia que mostram quantas vezes serão usadas e somem ao chegar a zero, palavras em pirâmide e fases sem fim, sorteadas, que ficam mais difíceis). Com moedas, dicas, fases e criação de fases no Caixote. Gênero: anagrama, cruzadinha, word game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -67,7 +67,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column;width:100%;max-width:640px
 <svg viewBox="0 0 182 164" aria-hidden="true"><circle cx="100" cy="82" r="78" fill="#1c7a43"/><circle cx="100" cy="82" r="69" fill="#e9f7d0"/><circle cx="100" cy="82" r="63" fill="#ff6a63"/><path d="M62 98 100 44l38 54" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g fill="#43200f"><circle cx="62" cy="98" r="21"/><circle cx="100" cy="44" r="21"/><circle cx="138" cy="98" r="21"/></g><g font-family="Lilita One,sans-serif" font-size="26" text-anchor="middle" fill="#fff3df"><text x="62" y="107">S</text><text x="100" y="53">O</text><text x="138" y="107">L</text></g></svg></button>
 <button data-go="caca"><div><b>Caça-palavras</b><span>Ache as palavras escondidas na grade</span><span data-p="caca"></span></div>
 <svg viewBox="0 0 170 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g transform="rotate(-7 90 80)"><path d="M12 6h180v160H12z" fill="#fffdf3"/><path d="M40 70h104" stroke="#ffc936" stroke-width="32" stroke-linecap="round"/><g font-family="Lilita One,sans-serif" font-size="25" text-anchor="middle" fill="#43200f"><text x="40" y="42">R</text><text x="75" y="42">M</text><text x="110" y="42">T</text><text x="145" y="42">B</text><text x="40" y="79">P</text><text x="75" y="79">E</text><text x="110" y="79">R</text><text x="145" y="79">A</text><text x="40" y="116">L</text><text x="75" y="116">G</text><text x="110" y="116">O</text><text x="145" y="116">N</text></g></g></svg></button>
-<button data-go="mar"><div><b>Beira-mar</b><span>Junte as peças e ache as palavras da pirâmide</span><span data-p="mar"></span></div>
+<button data-go="mar"><div><b>Beira-mar</b><span>Ligue as peças e ache as palavras. Fases sem fim</span><span data-p="mar"></span></div>
 <svg viewBox="0 0 170 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 0h170v82H0z" fill="#2bb5c0"/><path d="M0 70q20-10 42 0t42 0 44 0 42 0v80H0z" fill="#f2d6a2"/><path d="M0 70q20-10 42 0t42 0 44 0 42 0" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/><g font-family="Lilita One,sans-serif" text-anchor="middle"><g fill="#c9a98a"><rect x="14" y="62" width="44" height="48" rx="7"/><rect x="66" y="52" width="44" height="48" rx="7"/><rect x="118" y="62" width="44" height="48" rx="7"/></g><g fill="#fbeee0"><rect x="14" y="58" width="44" height="46" rx="7"/><rect x="66" y="48" width="44" height="46" rx="7"/><rect x="118" y="58" width="44" height="46" rx="7"/></g><g fill="#21150d" font-size="30"><text x="35" y="92">M</text><text x="87" y="82">A</text><text x="139" y="92">R</text></g><g fill="#21150d" font-size="11"><text x="51" y="100">2</text><text x="103" y="90">1</text><text x="155" y="100">1</text></g></g></svg></button>
 </section>
 <section id="caixa" hidden><main><h2 id="name" class="nm"></h2><div id="board"></div><div id="say" class="say" role="status"></div>
@@ -138,7 +138,7 @@ body[data-v=mar]{background:linear-gradient(light-dark(#0e7f97,#06384a),light-da
 <section id="mar" hidden><main><h2 id="mname" class="nm"></h2><div id="pyr"></div><div class="say" role="status"></div>
 <div id="mword" class="pill t"></div>
 <div id="tiles" role="application" aria-label="Peças de letras: arraste o dedo por elas, ou digite no teclado e aperte Enter"></div>
-<div class="acts"><button id="mmix">Embaralhar</button><button id="mhint" class="red">Dica <span class="pr">15</span></button></div></main></section>
+<div class="acts"><button id="mhint" class="red">Dica <span class="pr">15</span></button></div></main></section>
 <section id="caca" hidden><main><h2 id="cname" class="nm"></h2><div id="soup"></div><div class="say" role="status"></div><div id="list"></div>
 <div class="acts"><button id="cnew">Nova grade</button><button id="chint" class="red">Dica <span class="pr">15</span></button></div></main></section>
 </div>
@@ -168,7 +168,7 @@ const LEVELS=[
 // Palavras extras: valem moedas quando cabem nas letras da fase
 const EXTRA=new Set(norm('gata tao roma mora armo ramo oma malo mola lama rota tora rapto parto patro topa rapo opta raro ar ator pra pro por area fia ria rei feri aferi amiga gamão mango ama nada pare para depar pera drape rede era dera cora coar cor taco cato ator rota orca troa carto nacer cera rena cear erca ser rosto reto teor sete tres res este res tosse ouse retos sorte roste hino mano cama cano cama china manco cinco nicho homo mocha moça hiato amino nome chama inca minha lapa pele pena anta tapa pala alta anel leta plena leta plana nata planta pente tanla atena lente neta pato ralo lima mal mail limo animo moinha cachimo mancho aro oca aco tia ata apt ale nao cha acho cão mano nem').split(' ').filter(w=>w.length>2&&!'OMA APT LETA TANLA NACER ERCA ATRO PATRO MAIL CACHIMO MANCHO DEPAR ROSTE CARTO MALO ARMO ACO ATENA'.split(' ').includes(w)));
 const FRUITS=[['#ffb13d','#e86e00','#3b1a00'],['#ff7263','#bf1f1b','#fff'],['#e9f066','#9cc21c','#26380a'],['#b07ae0','#61308f','#fff']];
-let S={coins:60,cur:0,done:[],found:{},open:{},bonus:{},mine:[],sound:true,draft:['',''],r:{cur:0,found:{},tip:{}},c:{cur:0,seed:1,found:[],tip:[]},m:{cur:0,found:{},tip:{},clear:{}}};let view='home';
+let S={coins:60,cur:0,done:[],found:{},open:{},bonus:{},mine:[],sound:true,draft:['',''],r:{cur:0,found:{},tip:{}},c:{cur:0,seed:1,found:[],tip:[]},m:{n:1,used:[],found:{},tip:{},lay:{}}};let view='home';
 try{Object.assign(S,JSON.parse(localStorage.feiraDeLetras||'{}'))}catch(e){}
 const save=()=>{try{localStorage.feiraDeLetras=JSON.stringify(S)}catch(e){}};
 const all=()=>[...LEVELS,...S.mine];
@@ -250,8 +250,9 @@ $('del').onclick=()=>{sel.pop();mark()};
 $('mix').onclick=()=>{sel=[];mix(rack);drawRack();beep(300,400)};
 $('hint').onclick=()=>{const w=words.find(w=>!found().includes(norm(w)));if(!w||S.coins<15)return;const k=norm(w);S.coins-=15;const o=open();o[k]=(o[k]||0)+1;
   if(o[k]>=k.length){found().push(k);say('Palavra completa: −15 moedas')}else say('Letra revelada: −15 moedas');beep(440,554);save();draw();fly('−15');check()};
-const GAMES={caixa:{t:'Caixote',ls:()=>all().map(l=>[l[0],l[0]+'|'+l[2]]),go:i=>load(i)},roda:{t:'Melancia',ls:()=>RODA.map(l=>[l[0],'r|'+l[0]]),go:i=>rload(i)},caca:{t:'Caça-palavras',ls:()=>CACA.map(l=>[l[0],'c|'+l[0]]),go:i=>cload(i,1)},mar:{t:'Beira-mar',ls:()=>MAR.map(l=>[l[0],'m|'+l[0]]),go:i=>mload(i)}};
-function list(){$('grid').innerHTML=GAMES[view].ls().map(([n,k],i)=>{const d=S.done.includes(k);return `<button data-i="${i}" class="${d?'done':''}">${i+1}. ${esc(n)}${d?'<br>Concluída':''}</button>`}).join('');$('new').hidden=view!=='caixa';$('snd').textContent=S.sound?'Som ligado':'Som desligado'}
+const GAMES={caixa:{t:'Caixote',ls:()=>all().map(l=>[l[0],l[0]+'|'+l[2]]),go:i=>load(i)},roda:{t:'Melancia',ls:()=>RODA.map(l=>[l[0],'r|'+l[0]]),go:i=>rload(i)},caca:{t:'Caça-palavras',ls:()=>CACA.map(l=>[l[0],'c|'+l[0]]),go:i=>cload(i,1)},mar:{t:'Beira-mar',ls:()=>[],go:()=>{}}};
+function list(){$('levels').querySelector('h2').textContent=view==='mar'?'Fases sem fim':'Escolha a fase';if(view==='mar'){$('grid').innerHTML=`<p style="grid-column:1/-1;margin:0">Você está na fase ${S.m.n} (${mlabel(S.m.n)}). Cada fase é sorteada na hora: fácil até a 30, e a cada 10 fases fica mais difícil.</p>`;$('new').hidden=true;$('snd').textContent=S.sound?'Som ligado':'Som desligado';return}
+  $('grid').innerHTML=GAMES[view].ls().map(([n,k],i)=>{const d=S.done.includes(k);return `<button data-i="${i}" class="${d?'done':''}">${i+1}. ${esc(n)}${d?'<br>Concluída':''}</button>`}).join('');$('new').hidden=view!=='caixa';$('snd').textContent=S.sound?'Som ligado':'Som desligado'}
 $('menu').onclick=()=>{list();$('levels').showModal()};
 $('grid').onclick=e=>{const b=e.target.closest('button');if(b){$('levels').close();GAMES[view].go(+b.dataset.i)}};
 $('snd').onclick=()=>{S.sound=!S.sound;save();list()};
@@ -393,32 +394,21 @@ $('cnew').onclick=()=>cload(S.c.cur,1);
 $('chint').onclick=()=>{const p=C.pos.find(p=>!S.c.found.includes(p.w)&&!S.c.tip.includes(p.w));if(!p){say('Todas já têm dica');return}if(S.coins<15)return;
   S.coins-=15;S.c.tip.push(p.w);say(`Início de ${C.names.find(n=>norm(n)===p.w)}: −15 moedas`);beep(440,554);save();cdraw();fly('−15')};
 
-// ===== BEIRA-MAR: fases de praia alternadas com outros temas. [nome, letras certas, letras falsas, palavras]
-const MAR=[
-['Praia','PRAIA','ZU','PAI PIA RAIA PARA PRAIA'],
-['Escola','ESCOLA','RU','SOL ELA COLA CASO SELO ESCOLA'],
-['Areia','AREIA','OT','ERA IRA REI AREIA'],
-['Cozinha','COZINHA','TE','HINO ZONA CHÃO NICHO COZINHA'],
-['Concha','CONCHA','BE','OCA CANO ACHO CONCHA'],
-['Futebol','FUTEBOL','AS','TUBO BOTE LOTE FUTEBOL'],
-['Barco','BARCO','IM','ARCO CARO ORCA COBRA BARCO'],
-['Cinema','CINEMA','TO','AMEI MINA CENA CIMA CINEMA'],
-['Sereia','SEREIA','TO','SER REI ERA ERAS SEREIA'],
-['Música','MUSICA','OR','SUA MAIS CIMA SACI MÚSICA'],
-['Gaivota','GAIVOTA','LE','TIA VIA GATO GATA TOGA VOTA GAIVOTA'],
-['Viagem','VIAGEM','TO','GEMA VIGA VEIA AMEI VIAGEM'],
-['Castelo de areia','CASTELO','RI','SELO TELA COSTA CESTO ESCOLA CASTELO'],
-['Janela','JANELA','IR','ELA ANEL LAJE JANELA'],
-['Sorvete','SORVETE','AL','SER TER VER TREVO SORTE RESTO SORVETE'],
-['Cachorro','CACHORRO','TE','CORO ORCA CARRO ROCHA CHORO CACHORRO'],
-['Tubarão','TUBARAO','ES','RATO ROTA BOTA TUBA AUTOR BARATO TUBARÃO'],
-['Mercado','MERCADO','IL','ARCO MEDO MARCO DOMAR CREDO MERCADO'],
-['Coqueiro','COQUEIRO','AS','COR RIO CORO RICO OURO COURO COQUEIRO'],
-['Planeta','PLANETA','OS','TELA PATA NATAL PLANTA PANELA PLANETA'],
-['Pescador','PESCADOR','UI','SAPO PESCA PEDRA CORDA PADRE PESCADOR'],
-['Fogueira','FOGUEIRA','TS','FIGO FORA FÚRIA FOGUEIRA'],
-['Bronzeado','BRONZEADO','I','ONDA NADO ZERO BORDA DOBRA BRONZEADO'],
-['Domingo','DOMINGO','AR','DONO MODO GOMO DOMINGO']];
+// ===== BEIRA-MAR: fases sem fim, criadas na hora e sorteadas.
+// Fácil até a fase 30; depois a dificuldade sobe a cada 10 fases (palavra-base maior e mais palavras).
+const WORDS="ABA ABACATE ABACAXI ABAFAR ABAIXO ABALO ABANAR ABATE ABATER ABERTO ABISMO ABONO ABRAÇO ABRIL ABRIR ABRIGO ABSURDO ACABAR ACADEMIA AÇAÍ ACAMPAR ACASO ACEITAR ACENDER ACENTO ACERTO ACHAR ACIMA AÇO ACOLHER ACORDAR ACORDE AÇÚCAR ADEGA ADEUS ADIANTE ADMIRAR ADORAR ADULTO AÉREO AFETO AFINAL AGENDA AGIR AGORA AGOSTO AGRADAR AGRADO ÁGUA AGUARDAR AGULHA AINDA AJUDA AJUDAR ALAMEDA ALARME ALCE ALEGRE ALEGRIA ALÉM ALFACE ALFINETE ALGO ALGODÃO ALGUÉM ALGUM ALHO ALI ALIADO ALMA ALMOÇO ALTO ALTAR ALTURA ALUNO ALVO AMADO AMANTE AMAR AMARGO AMARELO AMBIENTE AMÉM AMEIXA AMENDOIM AMIGO AMIGA AMIZADE AMOR AMORA AMOSTRA AMPLO ANÁLISE ANÃO ANDAR ANEL ANJO ANIMAL ÂNIMO ANO ANOTAR ANSIOSO ANTA ANTENA ANTES ANTIGO ANÚNCIO ANZOL APAGAR APARELHO APELIDO APENAS APERTAR APETITE APLAUSO APOIO APOSTA APRENDER APTO AQUÁRIO AQUELE AQUI ARAME ARANHA ÁRBITRO ARCO ÁREA AREIA ARENA ARMA ARMÁRIO AROMA ARRAIA ARROZ ARTE ARTISTA ÁRVORE ASA ASPECTO ASSAR ASSIM ASSUNTO ASTRO ATACAR ATALHO ATAR ATELIÊ ATENÇÃO ATOR ATRIZ ATRÁS ATUAL ATUM AULA AUMENTO AUSENTE AUTOR AVENIDA AVENTURA AVIÃO AVÓ AZAR AZEITE AZEITONA AZUL BABA BACIA BAGAGEM BAGO BAÍA BAILE BAIRRO BAIXO BALA BALÃO BALDE BALEIA BALÉ BALSA BAMBU BANANA BANCO BANDA BANDEJA BANHO BAR BARALHO BARATA BARATO BARBA BARCO BARRA BARRACA BARRIGA BARRO BARULHO BASE BASTÃO BATATA BATER BATOM BEBÊ BEBER BECO BEIJO BEIRA BELEZA BELO BEM BERMUDA BESOURO BEXIGA BICA BICHO BICO BIFE BIGODE BILHETE BINGO BISCOITO BLOCO BOA BOATE BOCA BODE BOLA BOLO BOLSA BOLSO BOM BOMBA BOMBOM BONÉ BONECA BONITO BORBOLETA BORDA BOTA BOTE BOTÃO BRAÇO BRANCO BRAVO BREJO BREVE BRIGA BRILHO BRINCAR BRINCO BRISA BROA BRONZE BRUXA BULE BURACO BURRO BUSCA BÚSSOLA CABANA CABEÇA CABELO CABO CABRA CAÇA CAÇAR CACAU CACHORRO CACO CADA CADEIRA CADERNO CAFÉ CAIXA CAJU CALÇA CALÇADA CALDO CALMA CALOR CAMA CAMADA CAMARÃO CÂMERA CAMINHO CAMISA CAMPO CANA CANAL CANÇÃO CANECA CANELA CANETA CANOA CANSADO CANTAR CANTO CAPA CAPIM CAPITAL CAPÔ CARA CARACOL CARAMELO CARETA CARGA CARNE CARO CARRO CARTA CASA CASACO CASAL CASCA CASO CASTELO CATIVO CAUDA CAVALO CEBOLA CEDO CEGO CELA CELEIRO CEM CENA CENOURA CENTRO CERA CERCA CEREJA CERTO CERVEJA CÉU CHÁ CHÃO CHAPÉU CHAVE CHEFE CHEGAR CHEIO CHEIRO CHICOTE CHINELO CHOCOLATE CHORO CHUVA CIDADE CIÊNCIA CIMA CINEMA CINTO CINZA CIRCO CISNE CLIMA CLUBE COALA COBRA COCO COELHO COFRE COISA COLA COLAR COLEGA COLHER COLINA COM COMEÇO COMER COMIDA COMO CONTA CONTAR COPO COR CORAL CORDA CORDÃO CORO COROA CORPO CORRER CORRIDA CORTE CORUJA COSTA COURO COUVE COVA COXA CRAVO CREME CRER CRIANÇA CRISTAL CRU CUBO CUECA CUIA CULTURA CUME CURA CURSO CURTO CURVA CUSTO DADO DAMA DANÇA DANÇAR DAQUI DAR DATA DEDO DEFESA DEIXAR DELE DELTA DEMAIS DENTE DENTRO DEPOIS DESAFIO DESCER DESENHO DESERTO DESEJO DESTINO DEVER DIA DIAMANTE DICA DINHEIRO DIREITO DISCO DOCE DOENÇA DOIS DOMINGO DONA DONO DOR DORMIR DRAGÃO DUNA DUPLA DURO DÚZIA ECO ELA ELE ELEFANTE ENFEITE ENSINO ENTÃO ENXADA ÉPOCA EQUIPE ERVA ESCADA ESCOLA ESCOVA ESPADA ESPELHO ESPERA ESPORTE ESQUILO ESTAÇÃO ESTADO ESTRADA ESTRELA ETAPA EURO EXAME EXEMPLO FACA FACE FÁCIL FADA FALAR FALTA FAMA FAMÍLIA FARINHA FAROFA FAROL FASE FATO FAVA FAVO FAZENDA FEBRE FEIJÃO FEIRA FEITO FELIZ FENO FERA FERIADO FERRO FESTA FIEL FIGO FILA FILHO FILME FIM FIO FLOR FLORESTA FOCA FOGÃO FOGO FOLHA FOME FONTE FORÇA FORMA FORNO FORTE FOTO FRANGO FRASE FREIO FRENTE FRESCO FRIO FRUTA FUBÁ FUMAÇA FUNDO FUTEBOL FUTURO GADO GAIOLA GAIVOTA GALHO GALINHA GALO GANSO GARFO GAROTO GARRAFA GÁS GATA GATO GAVETA GELO GEMA GENTE GESTO GIRAFA GIRASSOL GIZ GLOBO GOL GOLA GOLFINHO GOMA GORRO GOSTO GOTA GRAMA GRANDE GRÃO GRILO GRIPE GRITO GROSSO GRUPO GRUTA GUARDA GUIA GUITARRA HÁBITO HARPA HINO HISTÓRIA HOJE HOMEM HORA HORTA HOTEL HUMOR IDEIA IDADE IGREJA ILHA ÍMÃ ÍNDIO INVERNO IRMÃO IRMÃ JACARÉ JANELA JANTAR JARDIM JARRA JEITO JOELHO JOGO JORNAL JOVEM JUDÔ JUIZ JULHO JUNHO JUNTO LÁBIO LAÇO LADO LAGO LAGOA LAMA LÂMPADA LANÇA LANCHE LÁPIS LAR LARANJA LARGO LATA LAVA LEBRE LEGAL LEITE LEME LENÇO LENHA LEÃO LEQUE LER LETRA LEVE LIMA LIMÃO LIMPO LINDO LÍNGUA LINHA LISTA LIVRO LIXO LOBO LOCAL LOGO LOJA LONGE LONTRA LOUSA LOUÇA LUA LUGAR LUTA LUVA LUZ MAÇÃ MACACO MADEIRA MÃE MAGO MAGRO MAIO MALA MALHA MAMÃO MANCHA MANGA MANHÃ MANO MANTA MANTEIGA MÃO MAPA MAR MARCA MARÇO MARÉ MARIDO MARTELO MASSA MATA MATO MEDO MEL MELÃO MENINO MESA METAL METRO MEU MILHO MINA MISSA MITO MOEDA MOLA MOLHO MOLEQUE MONTANHA MOTO MUNDO MURO MUSEU MÚSICA NABO NAÇÃO NADA NADAR NARIZ NATA NAVIO NEVE NINHO NOITE NOIVA NOIVO NOME NORTE NOTA NOVO NUVEM OBRA OCA OCEANO ÓCULOS OESTE OLHO ONÇA ONDA ÔNIBUS OPA ORA ORELHA OSSO OSTRA OURO OUTONO OUVIDO OVELHA OVO PACA PADRE PAI PAÍS PALCO PALHA PALITO PÃO PAPA PAPEL PAR PAREDE PARQUE PASTA PATA PATO PAZ PEÇA PEDRA PEITO PEIXE PELE PENA PENTE PERA PERNA PESCA PESO PIA PIADA PIANO PIPA PIPOCA PISO PLACA PLANTA PLANO PNEU POÇO POETA POMAR PONTE PORCO PORTA POTE PRAÇA PRAIA PRATO PREGO PRETO PRIMO PROVA PULO PULGA PUNHO QUADRO QUEIJO QUENTE QUILO QUINTAL RABO RAÇA RÁDIO RAIO RAIZ RAMA RAMO RAMPA RATO REDE REI REMO RESSACA RIO RISO RODA ROLO ROSA ROSTO ROUPA RUA SACO SAIA SAL SALA SALADA SAPATO SAPO SAÚDE SEDA SEDE SELO SEMANA SENHA SERRA SINO SÍTIO SOFÁ SOL SOLO SONO SOPA SORTE SORVETE SUCO SUL SUOR TABELA TAÇA TAMANHO TAMPA TAPETE TARDE TATU TEATRO TEIA TELA TELHA TEMPO TERRA TESOURA TIA TIGRE TIME TINTA TIO TOALHA TOCA TOCO TOMATE TOPO TORRE TORTA TOURO TRABALHO TREM TREVO TRIBO TRIGO TRONCO TUBO TUCANO TURMA UVA UNHA URSO VACA VALA VALE VAPOR VASO VELA VENTO VERÃO VERDE VESTIDO VIA VIDA VIDRO VILA VINHO VIOLA VISITA VIZINHO VOZ XÍCARA ZEBRA ZERO AÇÃO ADORNO AGITO ALADO ALTA AMEI AMOU ANDA ANDEI ARAR ARCA ARDE ARO ASNO ATA ATEU ATO ATOS AVE AVEIA AVES AZEDO CAI CAIU CANO CANTOR CAPOTE CASAR CATA CATIVA CESTO CINCO COMA CONDE CONE CONTO COTA CRIA DEI DEU DIVA DOTE DOER ERA ERAM ERAS ERRO ESTA ESTE ESTAR FALA FALO FARO FEIA FERIR FIAR FINO FITA FOI FORA FORAM FROTA FÚRIA FUSO GANA GARRA GIRA GIRO GOELA GOLE GORDA GORDO GUME IRA LEMA LENTO LEU LIDA LIDO LIRA LISO LOTE LUAR MAIS MANA MATE MEIO META MIA MIRA MODA MODO MOLE MORAL MORRO MOSTRA MOTE MUDO MULA NADO NAVE NETA NETO NICHO NINAR NORA NOSSO NOVE NUA NUNCA OITO OLÁ ORAÇÃO ORAR ORCA PALMA PARA PARE PARTO PASTO PAUSA PAVÃO PERTO PESAR PILHA PINO PIOR PIRATA PISA POEMA POIS POMBA PONTO POSE POSTO POUCO PRESO PRIMA PURA PURO RARA RARO RASA RASO RETA RETO RIR RITMO ROÇA ROER ROTA RUMO SACI SAI SAÍDA SALTO SANTO SECA SECO SEIS SELA SEM SEMENTE SETA SETOR SETE SOAR SOBRE SOCO SOLA SOLTA SUA TACO TALA TAPA TARÔ TEOR TERNO TESE TETO TINA TIPO TIRA TIRO TOGA TORA TORNO TOSA TOUCA TRAÇO TRAMA TRATO TREINO TRONO TROPA TROTE TUDO UMA USAR USO VAGA VAGÃO VAI VARA VASTO VEIA VELAR VELHA VELHO VEM VENDA VER VERSO VEZ VINTE VIRA VIVER VOAR VOLTA VOTA VOTO ABELHA ABÓBORA ACEROLA AGRIÃO ALECRIM ALICATE ALMOFADA ALUGUEL AMÊNDOA AMPULHETA ÂNCORA ANDORINHA APITO ARARA ARBUSTO ARGILA ARMADURA ARMAZÉM ARQUIVO ARROIO ASSENTO ATLETA AUDITÓRIO AVENTAL AZULEJO BANHEIRA BARQUINHO BATALHA BATERIA BAÚ BEBIDA BERÇO BICICLETA BIGORNA BINÓCULO BIQUÍNI BOIADA BOLACHA BONDE BORRACHA BOSQUE BRASA BRÓCOLIS BÚFALO BUQUÊ BURRICO CABIDE CACHOEIRA CADEADO CAIXOTE CAMELO CAMINHÃO CANÁRIO CANDEEIRO CANGURU CANIVETE CANTINA CAPACETE CARAVELA CARIMBO CARNEIRO CARROÇA CARTOLA CASEBRE CASTANHA CATAVENTO CAVALEIRO CAVERNA CEGONHA CENÁRIO CHARRETE CHOCALHO CHUPETA CHUVEIRO CIMENTO CINZEIRO COBERTOR COCADA COGUMELO COLCHÃO COLMEIA COMETA CONCHA COQUEIRO CORNETA CORTINA COZINHA CRACHÁ CUÍCA DENTISTA DISQUETE DOMINÓ ENXAME ENXOVAL ESCORPIÃO ESCUDO ESMALTE ESPIGA ESPINHO ESPONJA ESTÁTUA ESTOJO ESTRIBO FAGULHA FAISÃO FARELO FELTRO FERRADURA FIGURINO FLAUTA FOFOCA FORMIGA FORNALHA FRAGATA FRAMBOESA FUNIL GANGORRA GAROA GELADEIRA GELATINA GIBI GOIABA GOLEIRO GORILA GRAVETO IATE IGLU IOIÔ JABUTI JAGUAR JANGADA JAQUETA JAVALI JILÓ JOANINHA LABIRINTO LADEIRA LAGARTA LAGOSTA LAMPIÃO LANTERNA LAREIRA LASANHA LEGUME LEITÃO LENÇOL LIMONADA MACARRÃO MADRINHA MAMUTE MANDIOCA MARACUJÁ MARMITA MAÇANETA MEDALHA MELANCIA MEXERICA MICROFONE MINHOCA MOCHILA MOINHO MORANGO MOSQUITO NAVALHA NEBLINA NOVELO ORQUÍDEA OURIÇO PAÇOCA PADARIA PALETA PALMEIRA PANELA PANQUECA PAPAGAIO PARAFUSO PASTEL PATINETE PENEIRA PEPINO PERFUME PETECA PICOLÉ PIJAMA PIMENTA PINCEL PINGUIM PIRULITO PITANGA PLANETA POLTRONA POMADA PUDIM QUIABO QUINDIM RABANETE RAQUETE REBANHO RELÓGIO REPOLHO REQUEIJÃO ROSQUINHA SABONETE SACOLA SANFONA SARDINHA SERPENTE SIRI TAMBOR TANGERINA TAPIOCA TARTARUGA TELHADO TEMPERO TESOURO TIJOLO TOMADA TORRADA TRATOR TRICICLO TROMBETA URUBU VASSOURA VELEIRO VITROLA XADREZ XAROPE ACABOU ACHEI ACHO ADORA AMA AMAM AMO ANDAM ANDO APAGA ASSA ASSOU ATIRA BATE BEBI CANTA COME COMI CORRE CORTA DEITA DESCE DIGA DORME ENTRA FALEI FICA FOGE FURA GANHA GRITA JOGA LEIA LEVO LIA LIGA LUTE METE MORA MOVE MUDA OLHA OUVE PAGA PARTE PASSA PEGA PINTA PODE PÕE QUER REMA RIA ROLA SABE SALTA SEGUE SENTA SERVE SOBE SOME SONHA SOPRA TEME TENTA TOMA TRAGA TRATA USA VENDE VOA".split(' '),WN=WORDS.map(norm);WN.forEach(w=>EXTRA.add(w));
+const fits=(w,b)=>{const c={};for(const x of b)c[x]=(c[x]||0)+1;for(const x of w){if(!c[x])return false;c[x]--}return true};
+const mtier=N=>N<=30?0:Math.min(47,1+((N-31)/10|0));
+const mlabel=N=>N<=30?'Fácil':N<=130?'Médio':N<=300?'Difícil':'Mestre';
+function mparams(t){if(!t)return[4,5,3,4,0];const d=t/47,lo=Math.min(8,5+(d*3.6|0));return[lo,Math.min(9,lo+1),4+Math.round(d*3),4+Math.round(d*4),d]}
+function mgen(N){const t=mtier(N),[bl,bh,cl,ch,d]=mparams(t),used=new Set(S.m.used);
+  for(let relax=0;relax<5;relax++){if(relax===4)used.clear();
+    const cands=mix(WN.map((_,i)=>i).filter(i=>WN[i].length>=bl-Math.min(relax,2)&&WN[i].length<=bh&&!used.has(WN[i])));
+    for(const i of cands.slice(0,30)){const b=WN[i],pool=WN.map((_,j)=>j).filter(j=>j!==i&&fits(WN[j],b));if(pool.length+1<Math.max(3,cl-relax))continue;
+      const n=Math.min(pool.length+1,cl+(Math.random()*(ch-cl+1)|0)),key=new Map(pool.map(j=>[j,(WN[j].length**(1+3*d))*Math.random()]));
+      pool.sort((x,y)=>key.get(y)-key.get(x));const ws=[...pool.slice(0,n-1),i].map(j=>WORDS[j]).sort((x,y)=>x.length-y.length);
+      const g=mlay(ws.map(norm),300);if(g)return{N,b,ws,g}}}
+  return null}
 const PTS={};[['AEIOSRTNLU',1],['CDMP',2],['BGV',3],['FH',4],['JQXZ',8]].forEach(([l,v])=>[...l].forEach(c=>PTS[c]=v));
 let M,mk,mt=[],ms=[],md=false,mmv=false;
 // Grade de 4 colunas: só dá para ligar peças vizinhas para os lados, para cima ou para baixo (sem diagonal).
@@ -430,14 +420,14 @@ let mid=Date.now()%1e6;
 // Para manter a dificuldade: recusa grades em que uma palavra aparece reta, pronta para ler
 function easy(g,ws){const R=g.length/MC,lines=[];for(let y=0;y<R;y++)lines.push(g.slice(y*MC,y*MC+MC));for(let c=0;c<MC;c++)lines.push([...Array(R)].map((_,y)=>g[y*MC+c]));
   const txt=lines.map(l=>l.map(t=>t?t.c:'.').join(''));return ws.some(w=>w.length>2&&txt.some(t=>t.includes(w)))}
-function mlay(l,need){const ws=[...need].sort((a,b)=>b.length-a.length);
-  for(const N of[12,16,20]){for(let t=0;t<700;t++){const g=Array(N).fill(null);let ok=true;
+function mlay(need,tries=700){const ws=[...need].sort((a,b)=>b.length-a.length);
+  for(const N of[12,16,20]){for(let t=0;t<tries;t++){const g=Array(N).fill(null);let ok=true;
     for(const w of ws){const used=new Set(),put=[];
       const go=(j,p)=>{if(j===w.length)return true;const c=mix([...g.keys()]).sort((x,y)=>(g[y]?.c===w[j])-(g[x]?.c===w[j]));
         for(const i of c)if(!used.has(i)&&(p<0||nb(p,i))&&(!g[i]||g[i].c===w[j])){used.add(i);put.push(i);if(go(j+1,i))return true;used.delete(i);put.pop()}return false};
       if(!go(0,-1)){ok=false;break}put.forEach((i,j)=>{g[i]=g[i]||{c:w[j],n:0,id:mid++};g[i].n++})}
-    if(!ok)continue;const f=mgrav(g);if(t<500&&easy(f,ws)||!mplan(ws,f,i=>f[i].n))continue;return f}}
-  return mix([...l[1]].map(c=>({c,n:1,id:mid++})))}
+    if(!ok)continue;const f=mgrav(g);if(t<tries*.7&&easy(f,ws)||!mplan(ws,f,i=>f[i].n))continue;return f}}
+  return null}
 // Distribui as palavras que faltam em caminhos, sem passar do limite de usos de cada peça (cap)
 function mplan(ws,g,cap){ws=[...ws].sort((a,b)=>b.length-a.length);const use=new Map(),out=[];let steps=0;
   const word=k=>{if(k===ws.length)return true;const w=ws[k],used=new Set(),path=[];
@@ -449,23 +439,27 @@ function mplan(ws,g,cap){ws=[...ws].sort((a,b)=>b.length-a.length);const use=new
 // Gravidade: as peças descem em cada coluna para ocupar os espaços; linhas vazias de cima saem
 function mgrav(g){const R=g.length/MC,o=Array(g.length).fill(null);
   for(let c=0;c<MC;c++){let r=R-1;for(let y=R-1;y>=0;y--){const t=g[y*MC+c];if(t){o[r*MC+c]=t;r--}}}
-  while(o.length>MC&&!o.slice(0,MC).some(Boolean))o.splice(0,MC);return o}
+  while(o.length>MC&&!o.slice(0,MC).some(Boolean))o.splice(0,MC);
+  // centraliza as colunas ocupadas (mover tudo junto não muda quem é vizinho de quem)
+  const cs=o.map((t,i)=>t?i%MC:-1).filter(c=>c>=0);if(!cs.length)return o;const lo=Math.min(...cs),sh=((MC-(Math.max(...cs)-lo+1))/2|0)-lo;if(!sh)return o;
+  const z=Array(o.length).fill(null);o.forEach((t,i)=>{if(t)z[i+sh]=t});return z}
 // Depois de uma palavra: gasta as peças do caminho, tira as que zeraram, faz as de cima descerem
 // e refaz a conta de usos de cada peça para as palavras que faltam
 function mtake(p){p.forEach(i=>mt[i]&&mt[i].n--);const need=mneed();
   for(let k=0;k<4;k++){const left=mt.map(t=>t&&t.n>0?t:null),fall=mgrav(left);if(!need.length){mt=fall;break}
     // prefere a grade com as peças descidas; se isso separar letras de uma palavra, fica sem descer
     let pl;for(const g of[fall,left]){mt=g;pl=mplan(need,g,i=>g[i].n)||mplan(need,g,()=>99);if(pl)break}
-    if(!pl){mt=mlay(MAR[S.m.cur],need);break}
+    if(!pl){mt=mlay(need)||mt;break}
     mt.forEach(t=>t&&(t.n=0));pl.flat().forEach(i=>mt[i].n++);if(mt.every(t=>!t||t.n>0))break}
   mlays()[mk]=mt}
 const mneed=()=>M.ws.map(norm).filter(w=>!mf().includes(w)),mlays=()=>S.m.lay||(S.m.lay={});
 const mf=()=>S.m.found[mk]||(S.m.found[mk]=[]),mtp=()=>S.m.tip[mk]||(S.m.tip[mk]={});
-function mload(i){
-  if(!MAR[i])i=0;S.m.cur=i;const l=MAR[i];mk='m|'+l[0];M={ws:l[3].split(' ').sort((a,b)=>a.length-b.length)};
-  if(M.ws.every(w=>mf().includes(norm(w)))){delete S.m.found[mk];delete S.m.tip[mk];delete S.m.clear[mk];delete mlays()[mk]}
-  const sv=mlays()[mk];mt=sv&&sv.every(t=>!t||t.n>0&&t.id!=null)?sv:(mlays()[mk]=mlay(l,mneed()));ms=[];
-  $('mname').textContent=`Fase ${i+1}: ${l[0]}`;save();mdraw();mtiles();if(view==='mar')say('Ligue letras vizinhas, sem diagonal')}
+function mload(){
+  if(!S.m.n)S.m={n:1,used:[],found:{},tip:{},lay:{}};
+  let L=S.m.lvl;if(!L||L.N!==S.m.n||!mlays()['m|'+L.N+'|'+L.b]){const v=mgen(S.m.n);if(!v)return;
+    S.m.found={};S.m.tip={};S.m.lay={};S.m.used.push(v.b);if(S.m.used.length>800)S.m.used.splice(0,200);L=S.m.lvl={N:v.N,b:v.b,ws:v.ws};S.m.lay['m|'+v.N+'|'+v.b]=v.g}
+  mk='m|'+L.N+'|'+L.b;M={ws:[...L.ws]};mt=mlays()[mk];ms=[];
+  $('mname').textContent=`Fase ${L.N} · ${mlabel(L.N)}`;save();mdraw();mtiles();if(view==='mar')say('Ligue letras vizinhas, sem diagonal')}
 function mdraw(){
   coins();const W=$('pyr').clientWidth,H=$('pyr').clientHeight;if(!W)return;
   const n=M.ws.length,L=M.ws[n-1].length,sz=Math.max(14,Math.floor(Math.min(48,W/L-5,(H-8)/n-6)));$('pyr').style.setProperty('--s',sz+'px');
@@ -476,12 +470,12 @@ function mtiles(){const R=Math.ceil(mt.length/MC);$('tiles').style.width=`min(10
 function mmark(){const b=[];$('tiles').querySelectorAll('.tl').forEach(e=>{const i=+e.dataset.i;b[i]=e;e.classList.toggle('on',ms.includes(i));e.setAttribute('aria-pressed',ms.includes(i))});$('mword').textContent=ms.map(i=>mt[i].c).join('');
   $('tiles').querySelector('polyline').setAttribute('points',ms.map(i=>`${b[i].offsetLeft+b[i].offsetWidth/2},${b[i].offsetTop+b[i].offsetHeight/2}`).join(' '))}
 function madd(i){ms.push(i);beep(330+ms.length*55);mmark()}
-function mend(){save();mdraw();if(M.ws.every(w=>mf().includes(norm(w))))win(mk,(S.m.cur+1)%MAR.length,mload)}
+function mend(){save();mdraw();if(M.ws.every(w=>mf().includes(norm(w))))win(mk,S.m.n+1,()=>{S.m.n++;S.m.lvl=null;mload()})}
 function msend(){
   const ms0=[...ms],k=ms.map(i=>mt[i].c).join('');ms=[];mmark();if(k.length<2)return;
   const w=M.ws.find(w=>norm(w)===k),path=ms0;
   if(w&&mf().includes(k))say('Essa você já achou');
-  else if(w){const v=S.done.includes(mk)?0:[...k].slice(mtp()[k]||0).reduce((a,c)=>a+(PTS[c]||1),0);mf().push(k);if(path.length===k.length)mtake(path);mtiles();S.coins+=v;say(v?`Boa! +${v} moedas`:'Boa!');if(v)fly('+'+v);beep(523,659,784);mend()}
+  else if(w){const v=[...k].slice(mtp()[k]||0).reduce((a,c)=>a+(PTS[c]||1),0);mf().push(k);if(path.length===k.length)mtake(path);mtiles();S.coins+=v;say(v?`Boa! +${v} moedas`:'Boa!');if(v)fly('+'+v);beep(523,659,784);mend()}
   else if(EXTRA.has(k)){const b=S.bonus[mk]||(S.bonus[mk]=[]);if(b.includes(k))say('Extra já contada');else{b.push(k);S.coins+=5;say('Palavra extra! +5 moedas');fly('+5');beep(659,880);save();mdraw()}}
   else{say(k+' não está na lista');beep(180,140)}}
 // Arraste o dedo pelas peças: a palavra entra sozinha quando está certa
@@ -499,7 +493,6 @@ function mauto(){if(ready(ms.map(i=>mt[i].c).join(''),M.ws.map(norm).filter(w=>!
 addEventListener('keydown',e=>{if(view!=='mar'||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='Backspace'){ms.pop();mmark()}else if(e.key==='Enter'&&ms.length&&!e.target.closest('button'))msend();
   else if(e.key.length===1){const k=norm(e.key),ok=(t,j)=>t&&t.c===k&&!ms.includes(j);let i=mt.findIndex((t,j)=>ok(t,j)&&ms.length&&nb(ms[ms.length-1],j));if(i<0)i=mt.findIndex(ok);if(i>=0){madd(i);mauto()}}});
-$('mmix').onclick=()=>{ms=[];mt=mlays()[mk]=mlay(MAR[S.m.cur],mneed());save();mtiles();beep(300,400)};
 $('mhint').onclick=()=>{const w=M.ws.find(w=>!mf().includes(norm(w)));if(!w||S.coins<15)return;const k=norm(w),o=mtp();S.coins-=15;o[k]=(o[k]||0)+1;
   if(o[k]>=k.length){mf().push(k);mtake([]);mtiles();say('Palavra completa: −15 moedas')}else say('Letra revelada: −15 moedas');beep(440,554);fly('−15');mend()};
 
@@ -509,12 +502,12 @@ function show(){
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());
   for(const v of['home','caixa','roda','caca','mar'])$(v).hidden=v!==view;
   $('back').hidden=$('menu').hidden=view==='home';$('title').textContent=view==='home'?'Hora do Jogo':GAMES[view].t;
-  document.querySelectorAll('[data-p]').forEach(e=>{const l=GAMES[e.dataset.p].ls();e.textContent=`${l.filter(x=>S.done.includes(x[1])).length} de ${l.length} fases`});
+  document.querySelectorAll('[data-p]').forEach(e=>{if(e.dataset.p==='mar'){e.textContent=`Fase ${S.m.n||1} · sem fim`;return}const l=GAMES[e.dataset.p].ls();e.textContent=`${l.filter(x=>S.done.includes(x[1])).length} de ${l.length} fases`});
   if(view==='caixa'){draw();mark()}if(view==='roda')rdraw();if(view==='mar'){mdraw();mmark()}coins()}
 addEventListener('hashchange',show);
 const go=v=>{if(location.hash.slice(1)!==v)location.hash=v;show()};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$('back').onclick=()=>go('home');
-rload(S.r.cur);cload(S.c.cur);mload(S.m.cur);show();
+rload(S.r.cur);cload(S.c.cur);mload();show();
 const ro3=new ResizeObserver(()=>{if(view==='mar')mdraw()});ro3.observe($('pyr'));
 const ro2=new ResizeObserver(()=>{if(view==='roda')rdraw()});ro2.observe($('cross'));
 load(S.cur);
