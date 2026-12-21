@@ -31,6 +31,7 @@ header button{padding:6px 12px;font-size:16px}
 .fly{position:absolute;right:0;top:calc(100% + 8px);padding:1px 12px;border-radius:12px;background:#d8342b;color:#fff;font-size:22px;white-space:nowrap;box-shadow:0 0 0 3px #fff3df;animation:fly 1.3s forwards}.fly.up{background:#1c7a43}
 @keyframes fly{0%{transform:scale(.4)}15%{transform:scale(1.15)}30%,75%{transform:none;opacity:1}100%{transform:translateY(16px);opacity:0}}
 [hidden]{display:none!important}
+.pr{display:inline-flex;align-items:center;gap:4px;background:#0003;border-radius:10px;padding:0 7px 0 4px;margin-left:4px}.pr::before{content:"";width:15px;height:15px;border-radius:50%;background:radial-gradient(circle,#ffd84d 45%,#d9930d 48% 60%,#ffd84d 62%)}
 #back{padding:0;width:44px;display:grid;place-items:center;margin-left:-6px}
 section{flex:1;min-height:0;display:flex;flex-direction:column}
 [data-v=roda]{--bg:light-dark(#ffb7b0,#4a1730);--bg2:light-dark(#ff9088,#2e0c20);--edge:light-dark(#d0574f,#1d0613);--tile:light-dark(#fff6ee,#77385a)}
@@ -94,7 +95,7 @@ input,textarea{width:100%;font:600 16px/1.4 Nunito,sans-serif;color:inherit;back
 #win{text-align:center}#fruits{display:flex;justify-content:center;gap:8px;margin:14px 0 16px}#fruits .f{--r:58px;display:grid;place-items:center;font-family:"Lilita One"}
 .alt{background:#7a4a26!important;box-shadow:0 4px 0 #4c2a11!important}
 </style>
-<footer><div id="crate"></div><div class="acts"><button id="mix">Embaralhar</button><button id="hint">Dica (15)</button></div></footer></section>
+<footer><div id="crate"></div><div class="acts"><button id="mix">Embaralhar</button><button id="hint">Dica <span class="pr">15</span></button></div></footer></section>
 <style>
 #cross{flex:1;min-height:130px;display:grid;place-items:center;overflow:hidden}
 #cross div{display:grid;gap:3px}
@@ -109,7 +110,7 @@ input,textarea{width:100%;font:600 16px/1.4 Nunito,sans-serif;color:inherit;back
 #roda .acts,#caca .acts{margin:18px 0 10px}
 </style>
 <section id="roda" hidden><main><h2 id="rname" class="nm"></h2><div id="cross"></div><div class="say" role="status"></div><div id="rword" class="pill t"></div><div id="wheel" role="application" aria-label="Roda de letras: arraste para ligar, ou digite no teclado e aperte Enter"></div>
-<div class="acts"><button id="rmix">Embaralhar</button><button id="rhint" class="red">Dica (15)</button></div></main></section>
+<div class="acts"><button id="rmix">Embaralhar</button><button id="rhint" class="red">Dica <span class="pr">15</span></button></div></main></section>
 <style>
 #soup{position:relative;width:min(100%,46vh,500px);aspect-ratio:1;margin:auto auto 10px;background:var(--tile);border-radius:18px;box-shadow:0 7px 0 var(--edge);touch-action:none;user-select:none;-webkit-user-select:none;padding:8px;cursor:pointer}
 #soup svg,#soup div{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
@@ -127,19 +128,19 @@ body[data-v=mar]{background:linear-gradient(light-dark(#0e7f97,#06384a),light-da
 #pyr .row{gap:4px}#pyr .row i{background:#fbeee0;box-shadow:0 3px 0 #c9a98a;color:#43200f}
 #pyr .row.ok i{background:#b8423c;color:#fff;box-shadow:0 3px 0 #74201b}
 #tiles svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-#tiles{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:9px;background:#3b2a1f;border-radius:18px;box-shadow:inset 0 4px 0 #0006,0 6px 0 #0003;touch-action:none;user-select:none;-webkit-user-select:none;width:min(100%,400px,44vh);margin:6px auto 0}
+#tiles{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:9px;background:#3b2a1f;border-radius:18px;box-shadow:inset 0 4px 0 #0006,0 6px 0 #0003;touch-action:none;user-select:none;-webkit-user-select:none;width:min(100%,400px,40vh);margin:6px auto 0}
 .tl{aspect-ratio:1;min-height:0;padding:0;background:#fbeee0;color:#21150d;font-size:min(10vw,4.6vh,46px);border-radius:10px;box-shadow:0 5px 0 #c9a98a;position:relative;touch-action:none}
 .tl:active{transform:translateY(3px);box-shadow:0 2px 0 #c9a98a}
 .tl small{position:absolute;right:6px;bottom:2px;font:800 13px Nunito,sans-serif}
 .tl.on{background:#ffd457;box-shadow:0 5px 0 #c6921c}
-#mar .acts{margin:14px 0 10px;gap:8px}#mar .acts button{padding:8px 6px;font-size:16px}
+#mar .acts{margin:14px 0 10px;gap:8px}#mar .acts button{padding:8px 4px;font-size:16px;white-space:nowrap}#mar .pr{padding:0 5px 0 3px;margin-left:2px}
 </style>
 <section id="mar" hidden><main><h2 id="mname" class="nm"></h2><div id="pyr"></div><div class="say" role="status"></div>
 <div id="mword" class="pill t"></div>
 <div id="tiles" role="application" aria-label="Peças de letras: arraste o dedo por elas, ou digite no teclado e aperte Enter"></div>
-<div class="acts"><button id="mmix">Embaralhar</button><button id="mhint" class="red">Dica (15)</button><button id="mclear" class="alt">Limpar (30)</button></div></main></section>
+<div class="acts"><button id="mmix">Embaralhar</button><button id="mhint" class="red">Dica <span class="pr">15</span></button><button id="mclear" class="alt">Limpar <span class="pr">30</span></button></div></main></section>
 <section id="caca" hidden><main><h2 id="cname" class="nm"></h2><div id="soup"></div><div class="say" role="status"></div><div id="list"></div>
-<div class="acts"><button id="cnew">Nova grade</button><button id="chint" class="red">Dica (15)</button></div></main></section>
+<div class="acts"><button id="cnew">Nova grade</button><button id="chint" class="red">Dica <span class="pr">15</span></button></div></main></section>
 </div>
 <dialog id="levels"><h2>Escolha a fase</h2><div id="grid"></div><div class="two"><button id="new">Criar fase</button><button id="snd" class="alt"></button><button class="alt" data-x>Fechar</button></div></dialog>
 <dialog id="make"><h2>Criar fase</h2><p>Escreva de 2 a 8 palavras. As letras da caixa são calculadas sozinhas.</p>
@@ -420,18 +421,34 @@ const MAR=[
 ['Domingo','DOMINGO','AR','DONO MODO GOMO DOMINGO']];
 const PTS={};[['AEIOSRTNLU',1],['CDMP',2],['BGV',3],['FH',4],['JQXZ',8]].forEach(([l,v])=>[...l].forEach(c=>PTS[c]=v));
 let M,mk,mt=[],ms=[],md=false,mmv=false;
+// Grade de 4 colunas: só dá para ligar peças vizinhas (lado, cima, baixo ou diagonal).
+const MC=4,nb=(a,b)=>a!==b&&Math.abs(a%MC-b%MC)<=1&&Math.abs((a/MC|0)-(b/MC|0))<=1;
+function trace(w,g){const used=new Set(),go=(j,p)=>{if(j===w.length)return true;for(let i=0;i<g.length;i++)if(g[i]&&g[i].c===w[j]&&!used.has(i)&&(p<0||nb(p,i))){used.add(i);if(go(j+1,i))return true;used.delete(i)}return false};return go(0,-1)}
+// Monta uma grade em que todas as palavras que faltam podem ser formadas só com peças vizinhas:
+// encaixa cada palavra (da maior para a menor) aproveitando letras que já estão na grade.
+function mlay(l,need){const fake=S.m.clear[mk]?[]:[...l[2]],real=[...l[1]],ws=[...need].sort((a,b)=>b.length-a.length);
+  for(const N of[12,16]){for(let t=0;t<600;t++){const g=Array(N).fill(null);let ok=true;
+    for(const w of ws){if(trace(w,g))continue;const used=new Set(),put=[];
+      const go=(j,p)=>{if(j===w.length)return true;const c=mix([...g.keys()]).sort((x,y)=>(g[y]?.c===w[j])-(g[x]?.c===w[j]));
+        for(const i of c)if(!used.has(i)&&(p<0||nb(p,i))&&(!g[i]||g[i].c===w[j])){used.add(i);put.push(i);if(go(j+1,i))return true;used.delete(i);put.pop()}return false};
+      if(!go(0,-1)){ok=false;break}put.forEach((i,j)=>g[i]||(g[i]={c:w[j]}))}
+    const free=g.map((x,i)=>x?-1:i).filter(i=>i>=0);if(!ok||free.length<fake.length||N-free.length>12)continue;
+    mix(free).forEach((i,j)=>g[i]=j<fake.length?{c:fake[j],f:1}:null);
+    if(N>12&&!g.slice(12).some(Boolean))g.length=12;return g}}
+  return mix([...real.map(c=>({c})),...fake.map(c=>({c,f:1}))])}
+const mneed=()=>M.ws.map(norm).filter(w=>!mf().includes(w)),mlays=()=>S.m.lay||(S.m.lay={});
 const mf=()=>S.m.found[mk]||(S.m.found[mk]=[]),mtp=()=>S.m.tip[mk]||(S.m.tip[mk]={});
 function mload(i){
   if(!MAR[i])i=0;S.m.cur=i;const l=MAR[i];mk='m|'+l[0];M={ws:l[3].split(' ').sort((a,b)=>a.length-b.length)};
-  if(M.ws.every(w=>mf().includes(norm(w)))){delete S.m.found[mk];delete S.m.tip[mk];delete S.m.clear[mk]}
-  mt=mix([...[...l[1]].map(c=>({c})),...(S.m.clear[mk]?[]:[...l[2]].map(c=>({c,f:1})))]);ms=[];
-  $('mname').textContent=`Fase ${i+1}: ${l[0]}`;save();mdraw();mtiles();if(view==='mar')say('Arraste o dedo pelas letras. Há letras falsas!')}
+  if(M.ws.every(w=>mf().includes(norm(w)))){delete S.m.found[mk];delete S.m.tip[mk];delete S.m.clear[mk];delete mlays()[mk]}
+  mt=mlays()[mk]||(mlays()[mk]=mlay(l,mneed()));ms=[];
+  $('mname').textContent=`Fase ${i+1}: ${l[0]}`;save();mdraw();mtiles();if(view==='mar')say('Ligue letras vizinhas')}
 function mdraw(){
-  coins();$('mclear').disabled=S.coins<30||!mt.some(t=>t.f);const W=$('pyr').clientWidth,H=$('pyr').clientHeight;if(!W)return;
+  coins();$('mclear').disabled=S.coins<30||!mt.some(t=>t&&t.f);const W=$('pyr').clientWidth,H=$('pyr').clientHeight;if(!W)return;
   const n=M.ws.length,L=M.ws[n-1].length,sz=Math.max(14,Math.floor(Math.min(48,W/L-5,(H-8)/n-6)));$('pyr').style.setProperty('--s',sz+'px');
   $('pyr').innerHTML=M.ws.map(w=>{const k=norm(w),ok=mf().includes(k),o=mtp()[k]||0;return `<div class="row t${ok?' ok':''}" role="img" aria-label="${ok?w:w.length+' letras'}">${[...w].map((ch,i)=>`<i style="--i:${i}">${ok||i<o?ch:''}</i>`).join('')}</div>`}).join('')}
-function mtiles(){$('tiles').innerHTML='<svg><polyline fill="none" stroke="#ffd457" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>'+mt.map((t,i)=>`<button class="tl t" data-i="${i}">${t.c}<small>${PTS[t.c]||1}</small></button>`).join('');mmark()}
-function mmark(){const b=[...$('tiles').querySelectorAll('.tl')];b.forEach((e,i)=>{e.classList.toggle('on',ms.includes(i));e.setAttribute('aria-pressed',ms.includes(i))});$('mword').textContent=ms.map(i=>mt[i].c).join('');
+function mtiles(){$('tiles').innerHTML='<svg><polyline fill="none" stroke="#ffd457" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>'+mt.map((t,i)=>t?`<button class="tl t" data-i="${i}">${t.c}<small>${PTS[t.c]||1}</small></button>`:'<span></span>').join('');mmark()}
+function mmark(){const b=[];$('tiles').querySelectorAll('.tl').forEach(e=>{const i=+e.dataset.i;b[i]=e;e.classList.toggle('on',ms.includes(i));e.setAttribute('aria-pressed',ms.includes(i))});$('mword').textContent=ms.map(i=>mt[i].c).join('');
   $('tiles').querySelector('polyline').setAttribute('points',ms.map(i=>`${b[i].offsetLeft+b[i].offsetWidth/2},${b[i].offsetTop+b[i].offsetHeight/2}`).join(' '))}
 function madd(i){ms.push(i);beep(330+ms.length*55);mmark()}
 function mend(){save();mdraw();if(M.ws.every(w=>mf().includes(norm(w))))win(mk,(S.m.cur+1)%MAR.length,mload)}
@@ -444,23 +461,22 @@ function msend(){
   else{say(k+' não está na lista');beep(180,140)}}
 // Arraste o dedo pelas peças: a palavra entra sozinha quando está certa
 $('tiles').addEventListener('pointerdown',e=>{const b=e.target.closest('.tl');if(!b)return;e.preventDefault();const i=+b.dataset.i;md=true;mmv=false;
-  if(ms[ms.length-1]===i){ms.pop();mmark();md=false}else if(!ms.includes(i)){madd(i);mauto()}});
+  if(ms[ms.length-1]===i){ms.pop();mmark();md=false}else if(!ms.includes(i)){if(ms.length&&!nb(ms[ms.length-1],i))ms=[];madd(i);mauto()}});
 addEventListener('pointermove',e=>{if(!md)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('#tiles .tl');if(!el)return;
   const q=el.getBoundingClientRect();if(Math.hypot(e.clientX-q.left-q.width/2,e.clientY-q.top-q.height/2)>q.width*.34)return;const i=+el.dataset.i;
-  if(ms.length>1&&ms[ms.length-2]===i){ms.pop();mmv=true;mmark()}else if(!ms.includes(i)){mmv=true;madd(i);mauto()}});
-addEventListener('pointerup',()=>{if(md&&mmv&&ms.length){const o=M.ws.map(norm).filter(w=>!mf().includes(w)),mw=p=>p.map(i=>mt[i].c).join(''),ok=k=>o.includes(k)||EXTRA.has(k);
-  if(!ok(mw(ms))){const b=[...$('tiles').querySelectorAll('.tl')],v=skips(ms,i=>ectr(b[i])).find(p=>ok(mw(p)));if(v)ms=v}msend()}md=false});
+  if(ms.length>1&&ms[ms.length-2]===i){ms.pop();mmv=true;mmark()}else if(!ms.includes(i)&&nb(ms[ms.length-1],i)){mmv=true;madd(i);mauto()}});
+addEventListener('pointerup',()=>{if(md&&mmv&&ms.length)msend();md=false});
 addEventListener('pointercancel',()=>{if(md){md=false;ms=[];mmark()}});
-$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tl');if(b&&e.detail===0){const i=+b.dataset.i;if(!ms.includes(i)){madd(i);mauto()}else if(ms[ms.length-1]===i){ms.pop();mmark()}}});
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tl');if(b&&e.detail===0){const i=+b.dataset.i;if(!ms.includes(i)){if(ms.length&&!nb(ms[ms.length-1],i))ms=[];madd(i);mauto()}else if(ms[ms.length-1]===i){ms.pop();mmark()}}});
 // Aceita na hora, a menos que seja o começo de outra palavra que falta (aí espera soltar o dedo)
 function mauto(){if(ready(ms.map(i=>mt[i].c).join(''),M.ws.map(norm).filter(w=>!mf().includes(w)),S.bonus[mk]||[])){md=false;msend()}}
 addEventListener('keydown',e=>{if(view!=='mar'||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='Backspace'){ms.pop();mmark()}else if(e.key==='Enter'&&ms.length&&!e.target.closest('button'))msend();
-  else if(e.key.length===1){const i=mt.findIndex((t,j)=>t.c===norm(e.key)&&!ms.includes(j));if(i>=0){madd(i);mauto()}}});
-$('mmix').onclick=()=>{ms=[];mix(mt);mtiles();beep(300,400)};
+  else if(e.key.length===1){const k=norm(e.key),ok=(t,j)=>t&&t.c===k&&!ms.includes(j);let i=mt.findIndex((t,j)=>ok(t,j)&&ms.length&&nb(ms[ms.length-1],j));if(i<0)i=mt.findIndex(ok);if(i>=0){madd(i);mauto()}}});
+$('mmix').onclick=()=>{ms=[];mt=mlays()[mk]=mlay(MAR[S.m.cur],mneed());save();mtiles();beep(300,400)};
 $('mhint').onclick=()=>{const w=M.ws.find(w=>!mf().includes(norm(w)));if(!w||S.coins<15)return;const k=norm(w),o=mtp();S.coins-=15;o[k]=(o[k]||0)+1;
   if(o[k]>=k.length){mf().push(k);say('Palavra completa: −15 moedas')}else say('Letra revelada: −15 moedas');beep(440,554);fly('−15');mend()};
-$('mclear').onclick=()=>{if(S.coins<30||!mt.some(t=>t.f))return;S.coins-=30;S.m.clear[mk]=1;mt=mt.filter(t=>!t.f);ms=[];mtiles();say('Letras falsas removidas: −30 moedas');fly('−30');beep(300,500,700);save();mdraw()};
+$('mclear').onclick=()=>{if(S.coins<30||!mt.some(t=>t&&t.f))return;S.coins-=30;S.m.clear[mk]=1;mt=mlays()[mk]=mt.map(t=>t&&t.f?null:t);ms=[];mtiles();say('Letras falsas removidas: −30 moedas');fly('−30');beep(300,500,700);save();mdraw()};
 
 // ===== TELAS
 function show(){
