@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Hora do Jogo</title>
-<meta name="claude:search" content="Três jogos de palavras em português ambientados em uma feira livre, escolhidos numa tela inicial: Caixote (ligar letras em forma de fruta), Melancia (roda de letras com palavras cruzadas, arrastando o dedo) e Caça-palavras. Com moedas, dicas, fases e criação de fases no Caixote. Gênero: anagrama, cruzadinha, word game.">
+<meta name="claude:search" content="Quatro jogos de palavras em português, escolhidos numa tela inicial: Caixote (ligar letras em forma de fruta), Melancia (roda de letras com palavras cruzadas, arrastando o dedo), Caça-palavras e Beira-mar (peças com pontos numa praia, palavras em pirâmide e letras falsas). Com moedas, dicas, fases e criação de fases no Caixote. Gênero: anagrama, cruzadinha, word game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -46,18 +46,18 @@ main{flex:1 1 auto;display:flex;flex-direction:column;width:100%;max-width:640px
 .row.ok i{background:var(--leaf);color:#fff;box-shadow:0 3px 0 #0f4f2a;animation:pop .35s backwards;animation-delay:calc(var(--i)*50ms)}
 @keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.15)}}
 .say{height:24px;text-align:center;font-weight:800}
-#try{display:flex;justify-content:center;align-items:center;gap:10px;min-height:52px}
+#try,#mtry{display:flex;justify-content:center;align-items:center;gap:10px;min-height:52px}
 #word{min-width:110px;text-align:center;font-size:27px;line-height:1.2;padding:5px 14px;border-radius:14px;background:#43200f;color:#fff3df;min-height:43px}
 #word.no{animation:no .3s;background:var(--red)}
 @keyframes no{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style>
 <style>
-#home{width:100%;max-width:640px;margin:auto;padding:38px 16px 22px;gap:16px}
-#home button{flex:1;min-height:148px;max-height:250px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;text-align:left;padding:0 0 0 18px;border-radius:24px;overflow:hidden;box-shadow:0 7px 0 #0004;gap:8px}
+#home{width:100%;max-width:640px;margin:auto;padding:38px 16px 22px;gap:14px;overflow-y:auto}
+#home button{flex:1 0 auto;min-height:118px;max-height:250px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;text-align:left;padding:0 0 0 18px;border-radius:24px;overflow:hidden;box-shadow:0 7px 0 #0004;gap:8px}
 #home b{display:block;font-size:clamp(24px,7.4vw,36px);line-height:1.05}
 #home span{display:block;font:800 15px/1.35 Nunito,sans-serif;margin-top:6px}
 #home svg{width:100%;height:100%;max-height:250px;display:block}
-#home [data-go=caixa]{background:#a3500b}#home [data-go=roda]{background:#b3242e}#home [data-go=caca]{background:#0d6b69}
+#home [data-go=caixa]{background:#a3500b}#home [data-go=roda]{background:#b3242e}#home [data-go=caca]{background:#0d6b69}#home [data-go=mar]{background:#0b7d93}
 </style>
 <section id="home">
 <button data-go="caixa"><div><b>Caixote</b><span>Ligue as frutas e complete a lista</span><span data-p="caixa"></span></div>
@@ -66,6 +66,8 @@ main{flex:1 1 auto;display:flex;flex-direction:column;width:100%;max-width:640px
 <svg viewBox="0 0 182 164" aria-hidden="true"><circle cx="100" cy="82" r="78" fill="#1c7a43"/><circle cx="100" cy="82" r="69" fill="#e9f7d0"/><circle cx="100" cy="82" r="63" fill="#ff6a63"/><path d="M62 98 100 44l38 54" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g fill="#43200f"><circle cx="62" cy="98" r="21"/><circle cx="100" cy="44" r="21"/><circle cx="138" cy="98" r="21"/></g><g font-family="Lilita One,sans-serif" font-size="26" text-anchor="middle" fill="#fff3df"><text x="62" y="107">S</text><text x="100" y="53">O</text><text x="138" y="107">L</text></g></svg></button>
 <button data-go="caca"><div><b>Caça-palavras</b><span>Ache as palavras escondidas na grade</span><span data-p="caca"></span></div>
 <svg viewBox="0 0 170 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g transform="rotate(-7 90 80)"><path d="M12 6h180v160H12z" fill="#fffdf3"/><path d="M40 70h104" stroke="#ffc936" stroke-width="32" stroke-linecap="round"/><g font-family="Lilita One,sans-serif" font-size="25" text-anchor="middle" fill="#43200f"><text x="40" y="42">R</text><text x="75" y="42">M</text><text x="110" y="42">T</text><text x="145" y="42">B</text><text x="40" y="79">P</text><text x="75" y="79">E</text><text x="110" y="79">R</text><text x="145" y="79">A</text><text x="40" y="116">L</text><text x="75" y="116">G</text><text x="110" y="116">O</text><text x="145" y="116">N</text></g></g></svg></button>
+<button data-go="mar"><div><b>Beira-mar</b><span>Junte as peças e ache as palavras da pirâmide</span><span data-p="mar"></span></div>
+<svg viewBox="0 0 170 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 0h170v82H0z" fill="#2bb5c0"/><path d="M0 70q20-10 42 0t42 0 44 0 42 0v80H0z" fill="#f2d6a2"/><path d="M0 70q20-10 42 0t42 0 44 0 42 0" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/><g font-family="Lilita One,sans-serif" text-anchor="middle"><g fill="#c9a98a"><rect x="14" y="62" width="44" height="48" rx="7"/><rect x="66" y="52" width="44" height="48" rx="7"/><rect x="118" y="62" width="44" height="48" rx="7"/></g><g fill="#fbeee0"><rect x="14" y="58" width="44" height="46" rx="7"/><rect x="66" y="48" width="44" height="46" rx="7"/><rect x="118" y="58" width="44" height="46" rx="7"/></g><g fill="#21150d" font-size="30"><text x="35" y="92">M</text><text x="87" y="82">A</text><text x="139" y="92">R</text></g><g fill="#21150d" font-size="11"><text x="51" y="100">2</text><text x="103" y="90">1</text><text x="155" y="100">1</text></g></g></svg></button>
 </section>
 <section id="caixa" hidden><main><h2 id="name" class="nm"></h2><div id="board"></div><div id="say" class="say" role="status"></div>
 <div id="try"><button id="del">Apagar</button><div id="word" class="t"></div><button id="send">Enviar</button></div></main>
@@ -117,6 +119,23 @@ input,textarea{width:100%;font:600 16px/1.4 Nunito,sans-serif;color:inherit;back
 #list span{background:var(--card);border-radius:10px;padding:3px 11px;font-weight:800}
 #list .ok{background:var(--leaf);color:#fff;text-decoration:line-through}
 </style>
+<style>
+body[data-v=mar]{background:linear-gradient(light-dark(#0e7f97,#06384a),light-dark(#2bb5c0,#0d5f6e) 50%,light-dark(#f2d6a2,#6b5136) 63%,light-dark(#e2a96a,#4a3622))}
+[data-v=mar] .nm,[data-v=mar] .say{color:#fff;text-shadow:0 2px 0 #0006}
+#pyr{flex:1;min-height:130px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;overflow:hidden}
+#pyr .row{gap:4px}#pyr .row i{background:#fbeee0;box-shadow:0 3px 0 #c9a98a;color:#43200f}
+#pyr .row.ok i{background:#b8423c;color:#fff;box-shadow:0 3px 0 #74201b}
+#tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:9px;background:#3b2a1f;border-radius:18px;box-shadow:inset 0 4px 0 #0006,0 6px 0 #0003;touch-action:none;user-select:none;-webkit-user-select:none;width:min(100%,400px,44vh);margin:6px auto 0}
+.tl{aspect-ratio:1;min-height:0;padding:0;background:#fbeee0;color:#21150d;font-size:min(10vw,4.6vh,46px);border-radius:10px;box-shadow:0 5px 0 #c9a98a;position:relative;touch-action:none}
+.tl:active{transform:translateY(3px);box-shadow:0 2px 0 #c9a98a}
+.tl small{position:absolute;right:6px;bottom:2px;font:800 13px Nunito,sans-serif}
+.tl.on{background:#ffd457;box-shadow:0 5px 0 #c6921c}
+#mar .acts{margin:14px 0 10px;gap:8px}#mar .acts button{padding:8px 6px;font-size:16px}
+</style>
+<section id="mar" hidden><main><h2 id="mname" class="nm"></h2><div id="pyr"></div><div class="say" role="status"></div>
+<div id="mtry"><button id="mdel">Apagar</button><div id="mword" class="pill t"></div><button id="msend">Enviar</button></div>
+<div id="tiles" role="application" aria-label="Peças de letras: toque nelas, ou digite no teclado e aperte Enter"></div>
+<div class="acts"><button id="mmix">Embaralhar</button><button id="mhint" class="red">Dica (15)</button><button id="mclear" class="alt">Limpar (30)</button></div></main></section>
 <section id="caca" hidden><main><h2 id="cname" class="nm"></h2><div id="soup"></div><div class="say" role="status"></div><div id="list"></div>
 <div class="acts"><button id="cnew">Nova grade</button><button id="chint" class="red">Dica (15)</button></div></main></section>
 </div>
@@ -146,14 +165,14 @@ const LEVELS=[
 // Palavras extras: valem moedas quando cabem nas letras da fase
 const EXTRA=new Set(norm('gata tao roma mora armo ramo oma malo mola lama rota tora rapto parto patro topa rapo opta raro ar ator pra pro por area fia ria rei feri aferi amiga gamão mango ama nada pare para depar pera drape rede era dera cora coar cor taco cato ator rota orca troa carto nacer cera rena cear erca ser rosto reto teor sete tres res este res tosse ouse retos sorte roste hino mano cama cano cama china manco cinco nicho homo mocha moça hiato amino nome chama inca minha lapa pele pena anta tapa pala alta anel leta plena leta plana nata planta pente tanla atena lente neta pato ralo lima mal mail limo animo moinha cachimo mancho aro oca aco tia ata apt ale nao cha acho cão mano nem').split(' ').filter(w=>w.length>2&&!'OMA APT LETA TANLA NACER ERCA ATRO PATRO MAIL CACHIMO MANCHO DEPAR ROSTE CARTO MALO ARMO ACO ATENA'.split(' ').includes(w)));
 const FRUITS=[['#ffb13d','#e86e00','#3b1a00'],['#ff7263','#bf1f1b','#fff'],['#e9f066','#9cc21c','#26380a'],['#b07ae0','#61308f','#fff']];
-let S={coins:60,cur:0,done:[],found:{},open:{},bonus:{},mine:[],sound:true,draft:['',''],r:{cur:0,found:{},tip:{}},c:{cur:0,seed:1,found:[],tip:[]}};let view='home';
+let S={coins:60,cur:0,done:[],found:{},open:{},bonus:{},mine:[],sound:true,draft:['',''],r:{cur:0,found:{},tip:{}},c:{cur:0,seed:1,found:[],tip:[]},m:{cur:0,found:{},tip:{},clear:{}}};let view='home';
 try{Object.assign(S,JSON.parse(localStorage.feiraDeLetras||'{}'))}catch(e){}
 const save=()=>{try{localStorage.feiraDeLetras=JSON.stringify(S)}catch(e){}};
 const all=()=>[...LEVELS,...S.mine];
 let L,words,rack=[],sel=[],drag=false,moved=false,key;
 let ac;const beep=(...f)=>{if(!S.sound)return;try{ac=ac||new AudioContext();f.forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.value=h;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)})}catch(e){}};
 const say=t=>{const e=$(view).querySelector('.say');if(e)e.textContent=t};
-const coins=()=>{$('num').textContent=S.coins;for(const h of['hint','rhint','chint'])$(h).disabled=S.coins<15};
+const coins=()=>{$('num').textContent=S.coins;for(const h of['hint','rhint','chint','mhint'])$(h).disabled=S.coins<15};
 const mix=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const found=()=>S.found[key]||(S.found[key]=[]),open=()=>S.open[key]||(S.open[key]={}),bonus=()=>S.bonus[key]||(S.bonus[key]=[]);
 
@@ -216,7 +235,7 @@ $('del').onclick=()=>{sel.pop();mark()};$('send').onclick=submit;
 $('mix').onclick=()=>{sel=[];mix(rack);drawRack();beep(300,400)};
 $('hint').onclick=()=>{const w=words.find(w=>!found().includes(norm(w)));if(!w||S.coins<15)return;const k=norm(w);S.coins-=15;const o=open();o[k]=(o[k]||0)+1;
   if(o[k]>=k.length){found().push(k);say('Palavra completa: −15 moedas')}else say('Letra revelada: −15 moedas');beep(440,554);save();draw();fly('−15');check()};
-const GAMES={caixa:{t:'Caixote',ls:()=>all().map(l=>[l[0],l[0]+'|'+l[2]]),go:i=>load(i)},roda:{t:'Melancia',ls:()=>RODA.map(l=>[l[0],'r|'+l[0]]),go:i=>rload(i)},caca:{t:'Caça-palavras',ls:()=>CACA.map(l=>[l[0],'c|'+l[0]]),go:i=>cload(i,1)}};
+const GAMES={caixa:{t:'Caixote',ls:()=>all().map(l=>[l[0],l[0]+'|'+l[2]]),go:i=>load(i)},roda:{t:'Melancia',ls:()=>RODA.map(l=>[l[0],'r|'+l[0]]),go:i=>rload(i)},caca:{t:'Caça-palavras',ls:()=>CACA.map(l=>[l[0],'c|'+l[0]]),go:i=>cload(i,1)},mar:{t:'Beira-mar',ls:()=>MAR.map(l=>[l[0],'m|'+l[0]]),go:i=>mload(i)}};
 function list(){$('grid').innerHTML=GAMES[view].ls().map(([n,k],i)=>{const d=S.done.includes(k);return `<button data-i="${i}" class="${d?'done':''}">${i+1}. ${esc(n)}${d?'<br>Concluída':''}</button>`}).join('');$('new').hidden=view!=='caixa';$('snd').textContent=S.sound?'Som ligado':'Som desligado'}
 $('menu').onclick=()=>{list();$('levels').showModal()};
 $('grid').onclick=e=>{const b=e.target.closest('button');if(b){$('levels').close();GAMES[view].go(+b.dataset.i)}};
@@ -357,18 +376,69 @@ $('cnew').onclick=()=>cload(S.c.cur,1);
 $('chint').onclick=()=>{const p=C.pos.find(p=>!S.c.found.includes(p.w)&&!S.c.tip.includes(p.w));if(!p){say('Todas já têm dica');return}if(S.coins<15)return;
   S.coins-=15;S.c.tip.push(p.w);say(`Início de ${C.names.find(n=>norm(n)===p.w)}: −15 moedas`);beep(440,554);save();cdraw();fly('−15')};
 
+// ===== BEIRA-MAR. [nome, letras certas, letras falsas, palavras]
+const MAR=[
+['Praia','PRAIA','ZU','PAI PIA RAIA PARA PRAIA'],
+['Areia','AREIA','OT','ERA IRA REI AREIA'],
+['Concha','CONCHA','BE','OCA CANO ACHO CONCHA'],
+['Barco','BARCO','IM','ARCO CARO ORCA COBRA BARCO'],
+['Sereia','SEREIA','TO','SER REI ERA ERAS SEREIA'],
+['Gaivota','GAIVOTA','LE','TIA VIA GATO GATA TOGA VOTA GAIVOTA'],
+['Castelo de areia','CASTELO','RI','SELO TELA COSTA CESTO ESCOLA CASTELO'],
+['Sorvete','SORVETE','AL','SER TER VER TREVO SORTE RESTO SORVETE'],
+['Tubarão','TUBARAO','ES','RATO ROTA BOTA TUBA AUTOR BARATO TUBARÃO'],
+['Coqueiro','COQUEIRO','AS','COR RIO CORO RICO OURO COURO COQUEIRO'],
+['Pescador','PESCADOR','UI','SAPO PESCA PEDRA CORDA PADRE PESCADOR'],
+['Bronzeado','BRONZEADO','I','ONDA NADO ZERO BORDA DOBRA BRONZEADO']];
+const PTS={};[['AEIOSRTNLU',1],['CDMP',2],['BGV',3],['FH',4],['JQXZ',8]].forEach(([l,v])=>[...l].forEach(c=>PTS[c]=v));
+let M,mk,mt=[],ms=[],md=false,mmv=false;
+const mf=()=>S.m.found[mk]||(S.m.found[mk]=[]),mtp=()=>S.m.tip[mk]||(S.m.tip[mk]={});
+function mload(i){
+  if(!MAR[i])i=0;S.m.cur=i;const l=MAR[i];mk='m|'+l[0];M={ws:l[3].split(' ').sort((a,b)=>a.length-b.length)};
+  if(M.ws.every(w=>mf().includes(norm(w)))){delete S.m.found[mk];delete S.m.tip[mk];delete S.m.clear[mk]}
+  mt=mix([...[...l[1]].map(c=>({c})),...(S.m.clear[mk]?[]:[...l[2]].map(c=>({c,f:1})))]);ms=[];
+  $('mname').textContent=`Fase ${i+1}: ${l[0]}`;save();mdraw();mtiles();if(view==='mar')say('Toque nas peças. Há letras falsas!')}
+function mdraw(){
+  coins();$('mclear').disabled=S.coins<30||!mt.some(t=>t.f);const W=$('pyr').clientWidth,H=$('pyr').clientHeight;if(!W)return;
+  const n=M.ws.length,L=M.ws[n-1].length,sz=Math.max(14,Math.floor(Math.min(48,W/L-5,(H-8)/n-6)));$('pyr').style.setProperty('--s',sz+'px');
+  $('pyr').innerHTML=M.ws.map(w=>{const k=norm(w),ok=mf().includes(k),o=mtp()[k]||0;return `<div class="row t${ok?' ok':''}" role="img" aria-label="${ok?w:w.length+' letras'}">${[...w].map((ch,i)=>`<i style="--i:${i}">${ok||i<o?ch:''}</i>`).join('')}</div>`}).join('')}
+function mtiles(){$('tiles').innerHTML=mt.map((t,i)=>`<button class="tl t" data-i="${i}">${t.c}<small>${PTS[t.c]||1}</small></button>`).join('');mmark()}
+function mmark(){$('tiles').querySelectorAll('.tl').forEach((e,i)=>{e.classList.toggle('on',ms.includes(i));e.setAttribute('aria-pressed',ms.includes(i))});$('mword').textContent=ms.map(i=>mt[i].c).join('');$('mdel').disabled=!ms.length;$('msend').disabled=ms.length<2}
+function madd(i){ms.push(i);beep(330+ms.length*55);mmark()}
+function mend(){save();mdraw();if(M.ws.every(w=>mf().includes(norm(w))))win(mk,(S.m.cur+1)%MAR.length,mload)}
+function msend(){
+  const k=ms.map(i=>mt[i].c).join('');ms=[];mmark();if(k.length<2)return;
+  const w=M.ws.find(w=>norm(w)===k);
+  if(w&&mf().includes(k))say('Essa você já achou');
+  else if(w){const v=S.done.includes(mk)?0:[...k].slice(mtp()[k]||0).reduce((a,c)=>a+(PTS[c]||1),0);mf().push(k);S.coins+=v;say(v?`Boa! +${v} moedas`:'Boa!');if(v)fly('+'+v);beep(523,659,784);mend()}
+  else if(EXTRA.has(k)){const b=S.bonus[mk]||(S.bonus[mk]=[]);if(b.includes(k))say('Extra já contada');else{b.push(k);S.coins+=5;say('Palavra extra! +5 moedas');fly('+5');beep(659,880);save();mdraw()}}
+  else{say(k+' não está na lista');beep(180,140)}}
+// Toque para escolher; a palavra entra sozinha quando completa uma da lista
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tl');if(!b)return;const i=+b.dataset.i;
+  if(ms.includes(i)){if(ms[ms.length-1]===i){ms.pop();mmark()}return}madd(i);mauto()});
+function mauto(){const k=ms.map(i=>mt[i].c).join(''),open=M.ws.map(norm).filter(w=>!mf().includes(w));if(open.includes(k)&&!open.some(w=>w!==k&&w.startsWith(k)))setTimeout(msend,180)}
+addEventListener('keydown',e=>{if(view!=='mar'||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='Backspace'){ms.pop();mmark()}else if(e.key==='Enter'&&ms.length&&!e.target.closest('button'))msend();
+  else if(e.key.length===1){const i=mt.findIndex((t,j)=>t.c===norm(e.key)&&!ms.includes(j));if(i>=0){madd(i);mauto()}}});
+$('mdel').onclick=()=>{ms.pop();mmark()};$('msend').onclick=msend;
+$('mmix').onclick=()=>{ms=[];mix(mt);mtiles();beep(300,400)};
+$('mhint').onclick=()=>{const w=M.ws.find(w=>!mf().includes(norm(w)));if(!w||S.coins<15)return;const k=norm(w),o=mtp();S.coins-=15;o[k]=(o[k]||0)+1;
+  if(o[k]>=k.length){mf().push(k);say('Palavra completa: −15 moedas')}else say('Letra revelada: −15 moedas');beep(440,554);fly('−15');mend()};
+$('mclear').onclick=()=>{if(S.coins<30||!mt.some(t=>t.f))return;S.coins-=30;S.m.clear[mk]=1;mt=mt.filter(t=>!t.f);ms=[];mtiles();say('Letras falsas removidas: −30 moedas');fly('−30');beep(300,500,700);save();mdraw()};
+
 // ===== TELAS
 function show(){
   const h=location.hash.slice(1);view=GAMES[h]?h:'home';document.body.dataset.v=view;
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());
-  for(const v of['home','caixa','roda','caca'])$(v).hidden=v!==view;
+  for(const v of['home','caixa','roda','caca','mar'])$(v).hidden=v!==view;
   $('back').hidden=$('menu').hidden=view==='home';$('title').textContent=view==='home'?'Hora do Jogo':GAMES[view].t;
   document.querySelectorAll('[data-p]').forEach(e=>{const l=GAMES[e.dataset.p].ls();e.textContent=`${l.filter(x=>S.done.includes(x[1])).length} de ${l.length} fases`});
-  if(view==='caixa'){draw();mark()}if(view==='roda')rdraw();coins()}
+  if(view==='caixa'){draw();mark()}if(view==='roda')rdraw();if(view==='mar'){mdraw();mmark()}coins()}
 addEventListener('hashchange',show);
 const go=v=>{if(location.hash.slice(1)!==v)location.hash=v;show()};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$('back').onclick=()=>go('home');
-rload(S.r.cur);cload(S.c.cur);show();
+rload(S.r.cur);cload(S.c.cur);mload(S.m.cur);show();
+const ro3=new ResizeObserver(()=>{if(view==='mar')mdraw()});ro3.observe($('pyr'));
 const ro2=new ResizeObserver(()=>{if(view==='roda')rdraw()});ro2.observe($('cross'));
 load(S.cur);
 const ro=new ResizeObserver(()=>{draw();mark()});ro.observe($('board'));document.fonts?.ready.then(mark);
