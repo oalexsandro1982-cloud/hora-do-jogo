@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Hora do Jogo</title>
-<meta name="claude:search" content="Quatro jogos de palavras em português, escolhidos numa tela inicial: Caixote (ligar letras em forma de fruta), Melancia (roda de letras com palavras cruzadas, arrastando o dedo), Caça-palavras e Beira-mar (peças com pontos numa praia, palavras em pirâmide e letras falsas). Com moedas, dicas, fases e criação de fases no Caixote. Gênero: anagrama, cruzadinha, word game.">
+<meta name="claude:search" content="Quatro jogos de palavras em português, escolhidos numa tela inicial: Caixote (ligar letras em forma de fruta), Melancia (roda de letras com palavras cruzadas, arrastando o dedo), Caça-palavras e Beira-mar (peças com pontos numa praia, palavras em pirâmide, letras falsas e fases de vários temas). Com moedas, dicas, fases e criação de fases no Caixote. Gênero: anagrama, cruzadinha, word game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -376,20 +376,32 @@ $('cnew').onclick=()=>cload(S.c.cur,1);
 $('chint').onclick=()=>{const p=C.pos.find(p=>!S.c.found.includes(p.w)&&!S.c.tip.includes(p.w));if(!p){say('Todas já têm dica');return}if(S.coins<15)return;
   S.coins-=15;S.c.tip.push(p.w);say(`Início de ${C.names.find(n=>norm(n)===p.w)}: −15 moedas`);beep(440,554);save();cdraw();fly('−15')};
 
-// ===== BEIRA-MAR. [nome, letras certas, letras falsas, palavras]
+// ===== BEIRA-MAR: fases de praia alternadas com outros temas. [nome, letras certas, letras falsas, palavras]
 const MAR=[
 ['Praia','PRAIA','ZU','PAI PIA RAIA PARA PRAIA'],
+['Escola','ESCOLA','RU','SOL ELA COLA CASO SELO ESCOLA'],
 ['Areia','AREIA','OT','ERA IRA REI AREIA'],
+['Cozinha','COZINHA','TE','HINO ZONA CHÃO NICHO COZINHA'],
 ['Concha','CONCHA','BE','OCA CANO ACHO CONCHA'],
+['Futebol','FUTEBOL','AS','TUBO BOTE LOTE FUTEBOL'],
 ['Barco','BARCO','IM','ARCO CARO ORCA COBRA BARCO'],
+['Cinema','CINEMA','TO','AMEI MINA CENA CIMA CINEMA'],
 ['Sereia','SEREIA','TO','SER REI ERA ERAS SEREIA'],
+['Música','MUSICA','OR','SUA MAIS CIMA SACI MÚSICA'],
 ['Gaivota','GAIVOTA','LE','TIA VIA GATO GATA TOGA VOTA GAIVOTA'],
+['Viagem','VIAGEM','TO','GEMA VIGA VEIA AMEI VIAGEM'],
 ['Castelo de areia','CASTELO','RI','SELO TELA COSTA CESTO ESCOLA CASTELO'],
+['Janela','JANELA','IR','ELA ANEL LAJE JANELA'],
 ['Sorvete','SORVETE','AL','SER TER VER TREVO SORTE RESTO SORVETE'],
+['Cachorro','CACHORRO','TE','CORO ORCA CARRO ROCHA CHORO CACHORRO'],
 ['Tubarão','TUBARAO','ES','RATO ROTA BOTA TUBA AUTOR BARATO TUBARÃO'],
+['Mercado','MERCADO','IL','ARCO MEDO MARCO DOMAR CREDO MERCADO'],
 ['Coqueiro','COQUEIRO','AS','COR RIO CORO RICO OURO COURO COQUEIRO'],
+['Planeta','PLANETA','OS','TELA PATA NATAL PLANTA PANELA PLANETA'],
 ['Pescador','PESCADOR','UI','SAPO PESCA PEDRA CORDA PADRE PESCADOR'],
-['Bronzeado','BRONZEADO','I','ONDA NADO ZERO BORDA DOBRA BRONZEADO']];
+['Fogueira','FOGUEIRA','TS','FIGO FORA FÚRIA FOGUEIRA'],
+['Bronzeado','BRONZEADO','I','ONDA NADO ZERO BORDA DOBRA BRONZEADO'],
+['Domingo','DOMINGO','AR','DONO MODO GOMO DOMINGO']];
 const PTS={};[['AEIOSRTNLU',1],['CDMP',2],['BGV',3],['FH',4],['JQXZ',8]].forEach(([l,v])=>[...l].forEach(c=>PTS[c]=v));
 let M,mk,mt=[],ms=[],md=false,mmv=false;
 const mf=()=>S.m.found[mk]||(S.m.found[mk]=[]),mtp=()=>S.m.tip[mk]||(S.m.tip[mk]={});
