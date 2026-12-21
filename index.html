@@ -70,10 +70,11 @@ main{flex:1 1 auto;display:flex;flex-direction:column;width:100%;max-width:640px
 <svg viewBox="0 0 170 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 0h170v82H0z" fill="#2bb5c0"/><path d="M0 70q20-10 42 0t42 0 44 0 42 0v80H0z" fill="#f2d6a2"/><path d="M0 70q20-10 42 0t42 0 44 0 42 0" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/><g font-family="Lilita One,sans-serif" text-anchor="middle"><g fill="#c9a98a"><rect x="14" y="62" width="44" height="48" rx="7"/><rect x="66" y="52" width="44" height="48" rx="7"/><rect x="118" y="62" width="44" height="48" rx="7"/></g><g fill="#fbeee0"><rect x="14" y="58" width="44" height="46" rx="7"/><rect x="66" y="48" width="44" height="46" rx="7"/><rect x="118" y="58" width="44" height="46" rx="7"/></g><g fill="#21150d" font-size="30"><text x="35" y="92">M</text><text x="87" y="82">A</text><text x="139" y="92">R</text></g><g fill="#21150d" font-size="11"><text x="51" y="100">2</text><text x="103" y="90">1</text><text x="155" y="100">1</text></g></g></svg></button>
 </section>
 <section id="caixa" hidden><main><h2 id="name" class="nm"></h2><div id="board"></div><div id="say" class="say" role="status"></div>
-<div id="try"><button id="del">Apagar</button><div id="word" class="t"></div><button id="send">Enviar</button></div></main>
+<div id="try"><div id="word" class="t"></div><button id="del">Apagar</button></div></main>
 <style>
 footer{padding:8px 12px max(14px,env(safe-area-inset-bottom));max-width:640px;width:100%;margin:auto}
-#crate{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;background:repeating-linear-gradient(#a9632c 0 46px,#6b3814 46px 51px,#b9703a 51px 54px);border:9px solid #8a4b1c;border-radius:12px;box-shadow:inset 0 10px 14px #0005,0 7px 0 #5b2e0f;padding:16px 6px 12px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;min-height:178px;align-content:center}
+#crate{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;background:repeating-linear-gradient(#a9632c 0 46px,#6b3814 46px 51px,#b9703a 51px 54px);border:9px solid #8a4b1c;border-radius:12px;box-shadow:inset 0 10px 14px #0005,0 7px 0 #5b2e0f;height:clamp(200px,31vh,260px)}
+#crate .f{position:absolute;margin:calc(var(--r)/-2) 0 0 calc(var(--r)/-2)}#crate.many{height:clamp(200px,32vh,280px)}#crate.many .f{--r:clamp(44px,12.5vw,60px)}
 #crate svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .f{--r:clamp(56px,17.5vw,76px);width:var(--r);height:var(--r);min-height:0;padding:0;border-radius:50%;font-size:calc(var(--r)*.54);line-height:1;color:var(--fi);background:radial-gradient(circle at 32% 26%,#fff9 0 7%,#fff0 20%),radial-gradient(circle at 40% 34%,var(--f1),var(--f2) 72%);box-shadow:0 6px 0 #0004,inset -5px -7px 0 #0002;position:relative;touch-action:none;transition:transform .12s}
 .f::before{content:"";position:absolute;left:48%;top:-9px;width:24px;height:13px;border-radius:0 100% 0 100%;background:#3fa345;box-shadow:inset -3px -3px 0 #24752f}
@@ -125,7 +126,8 @@ body[data-v=mar]{background:linear-gradient(light-dark(#0e7f97,#06384a),light-da
 #pyr{flex:1;min-height:130px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;overflow:hidden}
 #pyr .row{gap:4px}#pyr .row i{background:#fbeee0;box-shadow:0 3px 0 #c9a98a;color:#43200f}
 #pyr .row.ok i{background:#b8423c;color:#fff;box-shadow:0 3px 0 #74201b}
-#tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:9px;background:#3b2a1f;border-radius:18px;box-shadow:inset 0 4px 0 #0006,0 6px 0 #0003;touch-action:none;user-select:none;-webkit-user-select:none;width:min(100%,400px,44vh);margin:6px auto 0}
+#tiles svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#tiles{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:9px;background:#3b2a1f;border-radius:18px;box-shadow:inset 0 4px 0 #0006,0 6px 0 #0003;touch-action:none;user-select:none;-webkit-user-select:none;width:min(100%,400px,44vh);margin:6px auto 0}
 .tl{aspect-ratio:1;min-height:0;padding:0;background:#fbeee0;color:#21150d;font-size:min(10vw,4.6vh,46px);border-radius:10px;box-shadow:0 5px 0 #c9a98a;position:relative;touch-action:none}
 .tl:active{transform:translateY(3px);box-shadow:0 2px 0 #c9a98a}
 .tl small{position:absolute;right:6px;bottom:2px;font:800 13px Nunito,sans-serif}
@@ -133,8 +135,8 @@ body[data-v=mar]{background:linear-gradient(light-dark(#0e7f97,#06384a),light-da
 #mar .acts{margin:14px 0 10px;gap:8px}#mar .acts button{padding:8px 6px;font-size:16px}
 </style>
 <section id="mar" hidden><main><h2 id="mname" class="nm"></h2><div id="pyr"></div><div class="say" role="status"></div>
-<div id="mtry"><button id="mdel">Apagar</button><div id="mword" class="pill t"></div><button id="msend">Enviar</button></div>
-<div id="tiles" role="application" aria-label="Peças de letras: toque nelas, ou digite no teclado e aperte Enter"></div>
+<div id="mword" class="pill t"></div>
+<div id="tiles" role="application" aria-label="Peças de letras: arraste o dedo por elas, ou digite no teclado e aperte Enter"></div>
 <div class="acts"><button id="mmix">Embaralhar</button><button id="mhint" class="red">Dica (15)</button><button id="mclear" class="alt">Limpar (30)</button></div></main></section>
 <section id="caca" hidden><main><h2 id="cname" class="nm"></h2><div id="soup"></div><div class="say" role="status"></div><div id="list"></div>
 <div class="acts"><button id="cnew">Nova grade</button><button id="chint" class="red">Dica (15)</button></div></main></section>
@@ -180,7 +182,7 @@ function load(i){
   if(!all()[i])i=0;S.cur=i;L=all()[i];key=L[0]+'|'+L[2];
   words=L[2].split(' ').sort((a,b)=>a.length-b.length);
   if(words.every(w=>found().includes(norm(w)))){delete S.found[key];delete S.open[key]}
-  rack=mix([...L[1]]);sel=[];$('name').textContent=`Fase ${i+1}: ${L[0]}`;say('Ligue as letras com o dedo ou toque nelas');
+  rack=mix([...L[1]]);sel=[];$('name').textContent=`Fase ${i+1}: ${L[0]}`;say('Arraste o dedo pelas frutas');
   save();draw();drawRack()}
 function draw(){
   const W=$('board').clientWidth;if(!W)return;const H=$('board').clientHeight-16,n=words.length,h=Math.ceil(n/2),len=a=>a[a.length-1].length;
@@ -192,16 +194,28 @@ function draw(){
   coins()}
 function drawRack(){
   const f=FRUITS[S.cur%4];$('crate').style.cssText=`--f1:${f[0]};--f2:${f[1]};--fi:${f[2]}`;
-  $('crate').innerHTML='<svg><polyline fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>'+rack.map((c,i)=>`<button class="f" data-i="${i}">${c}</button>`).join('');mark()}
+  $('crate').innerHTML='<svg><polyline fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>'+rack.map((c,i)=>{const a=i/rack.length*2*Math.PI-Math.PI/2;return `<button class="f" data-i="${i}" style="left:${50+40*Math.cos(a)}%;top:${51+34*Math.sin(a)}%">${c}</button>`}).join('');$('crate').classList.toggle('many',rack.length>6);mark()}
 const balls=()=>[...document.querySelectorAll('#crate .f')];
 function mark(){
   const b=balls();b.forEach((e,i)=>{e.classList.toggle('on',sel.includes(i));e.setAttribute('aria-pressed',sel.includes(i))});
   $('word').textContent=sel.map(i=>rack[i]).join('');$('word').classList.remove('no');
-  $('del').disabled=!sel.length;$('send').disabled=sel.length<2;
+  $('del').disabled=!sel.length;
   document.querySelector('#crate polyline').setAttribute('points',sel.map(i=>`${b[i].offsetLeft+b[i].offsetWidth/2},${b[i].offsetTop+b[i].offsetHeight/2}`).join(' '))}
-function add(i){sel.push(i);beep(330+sel.length*55);mark()}
+function add(i){sel.push(i);beep(330+sel.length*55);mark();cauto()}
+const copen=()=>words.map(norm).filter(w=>!found().includes(w)),cw=p=>p.map(i=>rack[i]).join('');
+function cauto(){if(ready(cw(sel),copen(),bonus())){drag=false;submit()}}
+function cfix(){const o=copen(),ok=k=>o.includes(k)||EXTRA.has(k);if(!ok(cw(sel))){const b=balls(),v=skips(sel,i=>ectr(b[i])).find(p=>ok(cw(p)));if(v)sel=v}}
 // Letras reveladas por dica e fases já concluídas não rendem moedas
 function gain(k){const v=S.done.includes(key)?0:(k.length-(open()[k]||0))*2;found().push(k);S.coins+=v;say(v?`Boa! +${v} moedas`:'Boa!');if(v)fly('+'+v);beep(523,659,784)}
+// ===== Reconhecimento automático (todos os jogos)
+// Entra na hora se for uma palavra que falta (ou extra nova) e não for o começo de outra que falta.
+const ready=(k,open,bon)=>!open.some(w=>w!==k&&w.startsWith(k))&&(open.includes(k)||EXTRA.has(k)&&!bon.includes(k));
+// Arrastando em linha reta, o dedo passa por cima de peças no caminho. skips() dá versões do caminho sem as
+// peças que ficaram na reta entre a anterior e a seguinte, para achar a palavra que a pessoa quis formar.
+function skips(path,ctr){const sk=[];for(let j=1;j<path.length-1;j++){const a=ctr(path[j-1]),b=ctr(path[j]),c=ctr(path[j+1]),dx=c[0]-a[0],dy=c[1]-a[1],L=dx*dx+dy*dy,t=L?((b[0]-a[0])*dx+(b[1]-a[1])*dy)/L:0;
+  if(t>0&&t<1&&Math.hypot(a[0]+t*dx-b[0],a[1]+t*dy-b[1])<b[2]*.45)sk.push(j)}
+  const n=Math.min(sk.length,6),out=[];for(let m=1;m<1<<n;m++)out.push(path.filter((_,j)=>!sk.some((x,t)=>x===j&&m>>t&1)));return out.sort((a,b)=>b.length-a.length)}
+const ectr=el=>[el.offsetLeft+el.offsetWidth/2,el.offsetTop+el.offsetHeight/2,el.offsetWidth];
 function fly(t){const c=$('coins'),e=document.createElement('span');e.className='fly t'+(t[0]==='+'?' up':'');e.textContent=t;c.append(e);setTimeout(()=>e.remove(),1300)}
 function submit(){
   const k=sel.map(i=>rack[i]).join('');if(k.length<2)return;
@@ -225,13 +239,13 @@ $('crate').addEventListener('pointerdown',e=>{const b=e.target.closest('.f');if(
 addEventListener('pointermove',e=>{if(!drag)return;
   balls().forEach((b,i)=>{const r=b.getBoundingClientRect();if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)>r.width*.44)return;
     if(sel.length>1&&sel[sel.length-2]===i){sel.pop();moved=true;mark()}else if(!sel.includes(i)){moved=true;add(i)}})});
-addEventListener('pointerup',()=>{if(drag&&moved)submit();drag=false});
+addEventListener('pointerup',()=>{if(drag&&moved){cfix();submit()}drag=false});
 addEventListener('pointercancel',()=>{drag=false;sel=[];mark()});
 $('crate').addEventListener('click',e=>{const b=e.target.closest('.f');if(b&&e.detail===0){const i=+b.dataset.i;if(sel.includes(i)){if(sel[sel.length-1]===i){sel.pop();mark()}}else add(i)}});
 addEventListener('keydown',e=>{if(view!=='caixa'||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='Backspace'){sel.pop();mark()}else if(e.key==='Enter'&&sel.length&&!e.target.closest('button')){submit()}
   else if(e.key.length===1){const k=norm(e.key),i=rack.findIndex((c,j)=>c===k&&!sel.includes(j));if(i>=0)add(i)}});
-$('del').onclick=()=>{sel.pop();mark()};$('send').onclick=submit;
+$('del').onclick=()=>{sel.pop();mark()};
 $('mix').onclick=()=>{sel=[];mix(rack);drawRack();beep(300,400)};
 $('hint').onclick=()=>{const w=words.find(w=>!found().includes(norm(w)));if(!w||S.coins<15)return;const k=norm(w);S.coins-=15;const o=open();o[k]=(o[k]||0)+1;
   if(o[k]>=k.length){found().push(k);say('Palavra completa: −15 moedas')}else say('Letra revelada: −15 moedas');beep(440,554);save();draw();fly('−15');check()};
@@ -312,14 +326,15 @@ function rmove(e){
   const q=$('wheel').getBoundingClientRect(),x=(e.clientX-q.left)/q.width*100,y=(e.clientY-q.top)/q.height*100;
   const i=rr.findIndex((_,j)=>Math.hypot(rxy(j)[0]-x,rxy(j)[1]-y)<12.5);
   if(i>=0){if(rs.length>1&&rs[rs.length-2]===i)rs.pop();else if(!rs.includes(i)){rs.push(i);beep(330+rs.length*55)}}
-  rmark([x,y])}
+  rmark([x,y]);rauto()}
+function rauto(){const o=R.pos.map(p=>p.w).filter(w=>!rf().includes(w));if(rs.length&&ready(rs.map(i=>rr[i]).join(''),o,S.bonus[rk]||[])){rd=false;rsend()}}
 $('wheel').addEventListener('pointerdown',e=>{e.preventDefault();rs=[];rd=true;rmove(e)});
 addEventListener('pointermove',e=>{if(rd)rmove(e);if(cd)cmove(e)});
 addEventListener('pointerup',()=>{if(rd){rd=false;rsend()}if(cd){cd=false;csend()}});
 addEventListener('pointercancel',()=>{if(rd){rd=false;rs=[];rmark()}if(cd){cd=false;cs=null;cdraw()}});
 addEventListener('keydown',e=>{if(view!=='roda'||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='Backspace'){rs.pop();rmark()}else if(e.key==='Enter'&&rs.length&&!e.target.closest('button'))rsend();
-  else if(e.key.length===1){const i=rr.findIndex((c,j)=>c===norm(e.key)&&!rs.includes(j));if(i>=0){rs.push(i);rmark()}}});
+  else if(e.key.length===1){const i=rr.findIndex((c,j)=>c===norm(e.key)&&!rs.includes(j));if(i>=0){rs.push(i);rmark();rauto()}}});
 $('rmix').onclick=()=>{rs=[];mix(rr);rwheel();beep(300,400)};
 $('rhint').onclick=()=>{const o=ropen(),h=[...new Set(R.pos.flatMap(p=>p.cells))].filter(c=>!o.has(c));if(!h.length||S.coins<15)return;
   S.coins-=15;rt().push(h[Math.random()*h.length|0]);rfill();say('Letra revelada: −15 moedas');beep(440,554);rend();fly('−15')};
@@ -364,7 +379,8 @@ function cmove(e){
   const b=cell(e),a=cs.a,dx=b[0]-a[0],dy=b[1]-a[1];let n=Math.max(Math.abs(dx),Math.abs(dy));
   const g=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*Math.PI/4,ux=Math.round(Math.cos(g)),uy=Math.round(Math.sin(g));
   while(n&&(a[0]+ux*n<0||a[0]+ux*n>=CN||a[1]+uy*n<0||a[1]+uy*n>=CN))n--;
-  const nb=n?[a[0]+ux*n,a[1]+uy*n]:a;if(''+nb!==''+cs.b){cs.b=nb;cdraw()}}
+  const nb=n?[a[0]+ux*n,a[1]+uy*n]:a;if(''+nb!==''+cs.b){cs.b=nb;cdraw();
+    const A=''+cs.a,B=''+cs.b;if(C.pos.some(p=>!S.c.found.includes(p.w)&&(''+p.a===A&&''+p.b===B||''+p.a===B&&''+p.b===A))){cd=false;csend()}}}
 $('soup').addEventListener('pointerdown',e=>{e.preventDefault();const a=cell(e);cs={a,b:a};cd=true;cdraw()});
 function csend(){
   const a=''+cs.a,b=''+cs.b,p=C.pos.find(p=>!S.c.found.includes(p.w)&&(''+p.a===a&&''+p.b===b||''+p.a===b&&''+p.b===a));cs=null;
@@ -409,13 +425,14 @@ function mload(i){
   if(!MAR[i])i=0;S.m.cur=i;const l=MAR[i];mk='m|'+l[0];M={ws:l[3].split(' ').sort((a,b)=>a.length-b.length)};
   if(M.ws.every(w=>mf().includes(norm(w)))){delete S.m.found[mk];delete S.m.tip[mk];delete S.m.clear[mk]}
   mt=mix([...[...l[1]].map(c=>({c})),...(S.m.clear[mk]?[]:[...l[2]].map(c=>({c,f:1})))]);ms=[];
-  $('mname').textContent=`Fase ${i+1}: ${l[0]}`;save();mdraw();mtiles();if(view==='mar')say('Toque nas peças. Há letras falsas!')}
+  $('mname').textContent=`Fase ${i+1}: ${l[0]}`;save();mdraw();mtiles();if(view==='mar')say('Arraste o dedo pelas letras. Há letras falsas!')}
 function mdraw(){
   coins();$('mclear').disabled=S.coins<30||!mt.some(t=>t.f);const W=$('pyr').clientWidth,H=$('pyr').clientHeight;if(!W)return;
   const n=M.ws.length,L=M.ws[n-1].length,sz=Math.max(14,Math.floor(Math.min(48,W/L-5,(H-8)/n-6)));$('pyr').style.setProperty('--s',sz+'px');
   $('pyr').innerHTML=M.ws.map(w=>{const k=norm(w),ok=mf().includes(k),o=mtp()[k]||0;return `<div class="row t${ok?' ok':''}" role="img" aria-label="${ok?w:w.length+' letras'}">${[...w].map((ch,i)=>`<i style="--i:${i}">${ok||i<o?ch:''}</i>`).join('')}</div>`}).join('')}
-function mtiles(){$('tiles').innerHTML=mt.map((t,i)=>`<button class="tl t" data-i="${i}">${t.c}<small>${PTS[t.c]||1}</small></button>`).join('');mmark()}
-function mmark(){$('tiles').querySelectorAll('.tl').forEach((e,i)=>{e.classList.toggle('on',ms.includes(i));e.setAttribute('aria-pressed',ms.includes(i))});$('mword').textContent=ms.map(i=>mt[i].c).join('');$('mdel').disabled=!ms.length;$('msend').disabled=ms.length<2}
+function mtiles(){$('tiles').innerHTML='<svg><polyline fill="none" stroke="#ffd457" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>'+mt.map((t,i)=>`<button class="tl t" data-i="${i}">${t.c}<small>${PTS[t.c]||1}</small></button>`).join('');mmark()}
+function mmark(){const b=[...$('tiles').querySelectorAll('.tl')];b.forEach((e,i)=>{e.classList.toggle('on',ms.includes(i));e.setAttribute('aria-pressed',ms.includes(i))});$('mword').textContent=ms.map(i=>mt[i].c).join('');
+  $('tiles').querySelector('polyline').setAttribute('points',ms.map(i=>`${b[i].offsetLeft+b[i].offsetWidth/2},${b[i].offsetTop+b[i].offsetHeight/2}`).join(' '))}
 function madd(i){ms.push(i);beep(330+ms.length*55);mmark()}
 function mend(){save();mdraw();if(M.ws.every(w=>mf().includes(norm(w))))win(mk,(S.m.cur+1)%MAR.length,mload)}
 function msend(){
@@ -425,14 +442,21 @@ function msend(){
   else if(w){const v=S.done.includes(mk)?0:[...k].slice(mtp()[k]||0).reduce((a,c)=>a+(PTS[c]||1),0);mf().push(k);S.coins+=v;say(v?`Boa! +${v} moedas`:'Boa!');if(v)fly('+'+v);beep(523,659,784);mend()}
   else if(EXTRA.has(k)){const b=S.bonus[mk]||(S.bonus[mk]=[]);if(b.includes(k))say('Extra já contada');else{b.push(k);S.coins+=5;say('Palavra extra! +5 moedas');fly('+5');beep(659,880);save();mdraw()}}
   else{say(k+' não está na lista');beep(180,140)}}
-// Toque para escolher; a palavra entra sozinha quando completa uma da lista
-$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tl');if(!b)return;const i=+b.dataset.i;
-  if(ms.includes(i)){if(ms[ms.length-1]===i){ms.pop();mmark()}return}madd(i);mauto()});
-function mauto(){const k=ms.map(i=>mt[i].c).join(''),open=M.ws.map(norm).filter(w=>!mf().includes(w));if(open.includes(k)&&!open.some(w=>w!==k&&w.startsWith(k)))setTimeout(msend,180)}
+// Arraste o dedo pelas peças: a palavra entra sozinha quando está certa
+$('tiles').addEventListener('pointerdown',e=>{const b=e.target.closest('.tl');if(!b)return;e.preventDefault();const i=+b.dataset.i;md=true;mmv=false;
+  if(ms[ms.length-1]===i){ms.pop();mmark();md=false}else if(!ms.includes(i)){madd(i);mauto()}});
+addEventListener('pointermove',e=>{if(!md)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('#tiles .tl');if(!el)return;
+  const q=el.getBoundingClientRect();if(Math.hypot(e.clientX-q.left-q.width/2,e.clientY-q.top-q.height/2)>q.width*.34)return;const i=+el.dataset.i;
+  if(ms.length>1&&ms[ms.length-2]===i){ms.pop();mmv=true;mmark()}else if(!ms.includes(i)){mmv=true;madd(i);mauto()}});
+addEventListener('pointerup',()=>{if(md&&mmv&&ms.length){const o=M.ws.map(norm).filter(w=>!mf().includes(w)),mw=p=>p.map(i=>mt[i].c).join(''),ok=k=>o.includes(k)||EXTRA.has(k);
+  if(!ok(mw(ms))){const b=[...$('tiles').querySelectorAll('.tl')],v=skips(ms,i=>ectr(b[i])).find(p=>ok(mw(p)));if(v)ms=v}msend()}md=false});
+addEventListener('pointercancel',()=>{if(md){md=false;ms=[];mmark()}});
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tl');if(b&&e.detail===0){const i=+b.dataset.i;if(!ms.includes(i)){madd(i);mauto()}else if(ms[ms.length-1]===i){ms.pop();mmark()}}});
+// Aceita na hora, a menos que seja o começo de outra palavra que falta (aí espera soltar o dedo)
+function mauto(){if(ready(ms.map(i=>mt[i].c).join(''),M.ws.map(norm).filter(w=>!mf().includes(w)),S.bonus[mk]||[])){md=false;msend()}}
 addEventListener('keydown',e=>{if(view!=='mar'||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='Backspace'){ms.pop();mmark()}else if(e.key==='Enter'&&ms.length&&!e.target.closest('button'))msend();
   else if(e.key.length===1){const i=mt.findIndex((t,j)=>t.c===norm(e.key)&&!ms.includes(j));if(i>=0){madd(i);mauto()}}});
-$('mdel').onclick=()=>{ms.pop();mmark()};$('msend').onclick=msend;
 $('mmix').onclick=()=>{ms=[];mix(mt);mtiles();beep(300,400)};
 $('mhint').onclick=()=>{const w=M.ws.find(w=>!mf().includes(norm(w)));if(!w||S.coins<15)return;const k=norm(w),o=mtp();S.coins-=15;o[k]=(o[k]||0)+1;
   if(o[k]>=k.length){mf().push(k);say('Palavra completa: −15 moedas')}else say('Letra revelada: −15 moedas');beep(440,554);fly('−15');mend()};
