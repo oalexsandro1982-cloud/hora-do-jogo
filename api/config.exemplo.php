@@ -5,6 +5,5 @@ return [
     'dsn' => 'mysql:host=localhost;dbname=NOME_DO_BANCO;charset=utf8mb4',
     'db_usuario' => 'USUARIO_DO_BANCO',
     'db_senha' => 'SENHA_DO_BANCO',
-    'google_client_id' => 'SEU_CLIENT_ID.apps.googleusercontent.com',
-    'admin_email' => 'seu-email@gmail.com',
+    'admin_codigo' => 'UM_CODIGO_SECRETO_COM_PELO_MENOS_8_CARACTERES',
 ];

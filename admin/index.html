@@ -46,6 +46,7 @@ label{font-weight:800;display:grid;gap:4px}
 .bar button{background:#fff0;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #lista{display:grid;gap:12px}
 .cli{background:var(--card);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center}
+.nova{background:#fff0c9;color:#43200f;border-radius:10px;padding:6px 10px;margin:8px 0 0}.cli small a{color:inherit;font-weight:800}
 .cli h3{margin:0;font-size:18px;line-height:1.2;overflow-wrap:anywhere}.cli small{color:var(--mute);display:block;overflow-wrap:anywhere}
 .tag{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px;white-space:nowrap}
 .tag.assinante{background:#d6f2df;color:#0f4f2a}.tag.gratis{background:#fff0c9;color:#6b4a00}.tag.bloqueado{background:#fbd3cf;color:#85160f}.tag.vencido{background:#e8ddd3;color:#5b4433}
@@ -53,7 +54,7 @@ label{font-weight:800;display:grid;gap:4px}
 .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.acts button{flex:1 1 140px}
 #vazio{background:var(--card);border-radius:16px;padding:18px;color:var(--mute)}
 </style>
-<div class="bar"><input id="busca" type="search" placeholder="Buscar por nome ou e-mail" aria-label="Buscar cliente">
+<div class="bar"><input id="busca" type="search" placeholder="Buscar por usuário, e-mail ou telefone" aria-label="Buscar cliente">
 <button data-f="todos" aria-pressed="true">Todos</button><button data-f="assinante" aria-pressed="false">Assinantes</button><button data-f="gratis" aria-pressed="false">Grátis</button><button data-f="bloqueado" aria-pressed="false">Bloqueados</button></div>
 <div id="lista"></div><p id="vazio" hidden>Nenhum cliente encontrado.</p>
 </div>
@@ -63,6 +64,8 @@ const $=i=>document.getElementById(i),esc=v=>String(v??'').replace(/[&<>"']/g,c=
 let D=null,filtro='todos';
 async function api(body){const o={credentials:'same-origin'};if(body)Object.assign(o,{method:'POST',headers:{'Content-Type':'application/json','X-Hora':'1'},body:JSON.stringify(body)});
   const r=await fetch('../api/admin.php',o),j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.erro||'Sem conexão com o servidor'),{status:r.status});return j}
+async function post(u,body){const r=await fetch('../api/'+u,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Hora':'1'},body:JSON.stringify(body)}),j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||'Erro');return j}
+const wa=t=>`https://wa.me/55${t}`,tel=t=>t.length===11?`(${t.slice(0,2)}) ${t.slice(2,7)}-${t.slice(7)}`:`(${t.slice(0,2)}) ${t.slice(2,6)}-${t.slice(6)}`;
 // datas do servidor vêm em UTC; mostra no horário do aparelho
 const dt=s=>s?new Date(s.replace(' ','T')+'Z'):null;
 const quando=s=>{const d=dt(s);if(!d)return 'nunca';const m=(Date.now()-d)/6e4;if(m<2)return 'agora';if(m<60)return `há ${m|0} min`;if(m<1440)return `há ${m/60|0} h`;return d.toLocaleDateString('pt-BR')};
@@ -71,18 +74,22 @@ function sit(c){if(c.situacao==='bloqueado')return['bloqueado','Bloqueado'];if(c
 function draw(){
   const cs=D.clientes,h=Date.now(),ativos=cs.filter(c=>{const d=dt(c.visto_em);return d&&h-d<864e5}).length;
   $('nums').innerHTML=[['Clientes',cs.length,''],['Assinantes em dia',cs.filter(c=>c.assinante).length,'on'],['Jogaram hoje',ativos,''],['Bloqueados',cs.filter(c=>c.situacao==='bloqueado').length,'']].map(([t,v,k])=>`<div class="${k}"><b class="t">${v}</b><span>${t}</span></div>`).join('');
-  const q=$('busca').value.trim().toLowerCase(),ls=cs.filter(c=>(filtro==='todos'||(filtro==='assinante'?c.situacao==='assinante':c.situacao===filtro))&&(!q||(c.nome||'').toLowerCase().includes(q)||c.email.toLowerCase().includes(q)));
+  const q=$('busca').value.trim().toLowerCase(),ls=cs.filter(c=>(filtro==='todos'||(filtro==='assinante'?c.situacao==='assinante':c.situacao===filtro))&&(!q||c.usuario.toLowerCase().includes(q)||c.telefone.includes(q.replace(/\D/g,'')||'-')||c.email.toLowerCase().includes(q)));
   $('vazio').hidden=ls.length>0;
-  $('lista').innerHTML=ls.map(c=>{const[k,t]=sit(c);return `<article class="cli"><div><h3>${esc(c.nome||'Sem nome')}</h3><small>${esc(c.email)}</small></div><span class="tag ${k}">${t}</span>
+  $('lista').innerHTML=ls.map(c=>{const[k,t]=sit(c);return `<article class="cli"><div><h3>${esc(c.usuario)}${+c.admin?' · administrador':''}</h3><small>${esc(c.email)} · <a href="${wa(esc(c.telefone))}" target="_blank" rel="noopener">${esc(tel(c.telefone))} (WhatsApp)</a></small>${D.senha_nova&&D.senha_nova.id==c.id?`<p class="nova">Senha nova: <b>${esc(D.senha_nova.senha)}</b>. Mande para o cliente; ele entra com ela.</p>`:''}</div><span class="tag ${k}">${t}</span>
     <div class="info"><span>Beira-mar: <b>fase ${c.fase_beira_mar}</b></span><span>Moedas: <b>${c.moedas}</b></span><span>Último acesso: <b>${quando(c.visto_em)}</b></span><span>Assinatura até: <b>${c.situacao==='assinante'?dia(c.pago_ate):'—'}</b></span><span>Cliente desde: <b>${dia(c.criado_em)}</b></span></div>
-    <div class="acts"><button data-id="${c.id}" data-a="assinante" data-d="30">Liberar 30 dias</button>${c.situacao==='assinante'?`<button class="alt" data-id="${c.id}" data-a="gratis">Tirar assinatura</button>`:''}${c.situacao==='bloqueado'?`<button class="alt" data-id="${c.id}" data-a="gratis">Desbloquear</button>`:`<button class="red" data-id="${c.id}" data-a="bloqueado">Bloquear</button>`}</div></article>`}).join('');
+    <div class="acts"><button data-id="${c.id}" data-a="assinante" data-d="30">Liberar 30 dias</button>${c.situacao==='assinante'?`<button class="alt" data-id="${c.id}" data-a="gratis">Tirar assinatura</button>`:''}<button class="alt" data-id="${c.id}" data-a="senha">Nova senha</button>${c.situacao==='bloqueado'?`<button class="alt" data-id="${c.id}" data-a="gratis">Desbloquear</button>`:`<button class="red" data-id="${c.id}" data-a="bloqueado">Bloquear</button>`}</div></article>`}).join('');
 }
 async function carregar(body){try{D=await api(body);$('aviso').hidden=true;$('tudo').hidden=false;if(!body||body.acao==='config'){$('preco').value=D.config.preco.toFixed(2);$('fases').value=D.config.fases_gratis}draw()}
-  catch(e){$('aviso').hidden=false;$('aviso').textContent=e.status===403?'Este painel é só do administrador. Entre no jogo com a conta Google de administrador e volte aqui.':e.message}}
+  catch(e){$('aviso').hidden=false;if(e.status!==403){$('aviso').textContent=e.message;return}
+    const eu=await fetch('../api/eu.php',{credentials:'same-origin'}).then(r=>r.json()).catch(()=>({}));
+    if(!eu.logado){$('aviso').innerHTML='Este painel é só do administrador. <a href="../">Entre no jogo</a> com a sua conta e volte aqui.';return}
+    $('aviso').innerHTML=`<form id="virar" style="margin:0"><h2>Ativar administrador</h2><p>Você está na conta <b>${esc(eu.cliente.usuario)}</b>. Digite o código de administrador que você cadastrou no GitHub (ADMIN_CODIGO). Só precisa fazer isso uma vez.</p><label for="codigo">Código<input id="codigo" type="password" autocomplete="off"></label><button type="submit">Ativar</button><span id="verro" role="alert" style="color:var(--red)"></span></form>`;
+    $('virar').onsubmit=async ev=>{ev.preventDefault();try{await post('virar_admin.php',{codigo:$('codigo').value});carregar()}catch(x){$('verro').textContent=x.message}}}}
 $('lista').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const c=D.clientes.find(x=>x.id==b.dataset.id);
-  if(b.dataset.a==='bloqueado'&&!confirmar(b,`Bloquear ${c.nome||c.email}?`))return;b.disabled=true;carregar({acao:'mudar',id:+b.dataset.id,situacao:b.dataset.a,dias:+(b.dataset.d||30)})};
+  if(b.dataset.a==='bloqueado'&&!confirmar(b))return;b.disabled=true;if(b.dataset.a==='senha'){carregar({acao:'senha',id:+b.dataset.id});return}carregar({acao:'mudar',id:+b.dataset.id,situacao:b.dataset.a,dias:+(b.dataset.d||30)})};
 // confirmação no próprio botão: o primeiro toque pede confirmação, o segundo confirma
-function confirmar(b,t){if(b.dataset.ok)return true;b.dataset.ok=1;b.textContent='Toque de novo para bloquear';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='Bloquear'}},4000);return false}
+function confirmar(b){if(b.dataset.ok)return true;b.dataset.ok=1;b.textContent='Toque de novo para bloquear';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='Bloquear'}},4000);return false}
 $('cfg').onsubmit=async e=>{e.preventDefault();$('ok').textContent='';await carregar({acao:'config',preco:+$('preco').value,fases_gratis:+$('fases').value});$('ok').textContent='Salvo'};
 $('busca').oninput=()=>D&&draw();
 document.querySelector('.bar').onclick=e=>{const b=e.target.closest('button[data-f]');if(!b)return;filtro=b.dataset.f;document.querySelectorAll('.bar button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};

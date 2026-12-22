@@ -38,8 +38,7 @@ jobs:
           DB_NOME: ${{ secrets.DB_NOME }}
           DB_USUARIO: ${{ secrets.DB_USUARIO }}
           DB_SENHA: ${{ secrets.DB_SENHA }}
-          GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
-          ADMIN_EMAIL: ${{ vars.ADMIN_EMAIL }}
+          ADMIN_CODIGO: ${{ secrets.ADMIN_CODIGO }}
         run: |
           php -r '
             $host = getenv("DB_HOST") ?: "localhost";
@@ -47,8 +46,7 @@ jobs:
               "dsn" => "mysql:host=" . $host . ";dbname=" . getenv("DB_NOME") . ";charset=utf8mb4",
               "db_usuario" => getenv("DB_USUARIO"),
               "db_senha" => getenv("DB_SENHA"),
-              "google_client_id" => getenv("GOOGLE_CLIENT_ID"),
-              "admin_email" => getenv("ADMIN_EMAIL"),
+              "admin_codigo" => getenv("ADMIN_CODIGO"),
             ];
             file_put_contents("api/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");
           '

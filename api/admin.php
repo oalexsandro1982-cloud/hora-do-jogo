@@ -30,13 +30,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $ate = gmdate('Y-m-d H:i:s', $inicio + $dias * 86400);
         }
         $p->prepare('UPDATE clientes SET situacao = ?, pago_ate = ? WHERE id = ?')->execute([$sit, $ate, $id]);
+    } elseif ($acao === 'senha') {
+        // gera uma senha nova para o cliente que esqueceu a dele
+        $id = (int)($e['id'] ?? 0);
+        $letras = 'abcdefghjkmnpqrstuvwxyz23456789';
+        $nova = '';
+        for ($i = 0; $i < 8; $i++) $nova .= $letras[random_int(0, strlen($letras) - 1)];
+        $s = $p->prepare('UPDATE clientes SET senha_hash = ? WHERE id = ?');
+        $s->execute([password_hash($nova, PASSWORD_DEFAULT), $id]);
+        if (!$s->rowCount()) resp(['erro' => 'Cliente não encontrado'], 404);
+        $senha_nova = ['id' => $id, 'senha' => $nova];
     } else {
         resp(['erro' => 'Ação desconhecida'], 400);
     }
 }
 
 $lista = [];
-foreach ($p->query('SELECT id, email, nome, foto, criado_em, visto_em, situacao, pago_ate, progresso, salvo_em FROM clientes ORDER BY visto_em DESC LIMIT 2000') as $c) {
+
+foreach ($p->query('SELECT id, usuario, email, telefone, admin, criado_em, visto_em, situacao, pago_ate, progresso, salvo_em FROM clientes ORDER BY visto_em DESC LIMIT 2000') as $c) {
     $pg = $c['progresso'] ? json_decode($c['progresso'], true) : [];
     $c['assinante'] = assinante($c);
     $c['fase_beira_mar'] = (int)($pg['m']['n'] ?? 1);
@@ -44,4 +55,4 @@ foreach ($p->query('SELECT id, email, nome, foto, criado_em, visto_em, situacao,
     unset($c['progresso']);
     $lista[] = $c;
 }
-resp(['config' => config_jogo(), 'clientes' => $lista, 'agora' => agora()]);
+resp(['config' => config_jogo(), 'clientes' => $lista, 'agora' => agora(), 'senha_nova' => $senha_nova ?? null]);

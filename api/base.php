@@ -51,16 +51,22 @@ function criar_tabelas(PDO $p): void {
     $fim = $mysql ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4' : '';
     $p->exec("CREATE TABLE IF NOT EXISTS clientes (
         id $id,
-        google_id VARCHAR(64) NOT NULL UNIQUE,
-        email VARCHAR(255) NOT NULL,
-        nome VARCHAR(255),
-        foto VARCHAR(500),
+        usuario VARCHAR(30) NOT NULL UNIQUE,
+        email VARCHAR(255) NOT NULL UNIQUE,
+        telefone VARCHAR(20) NOT NULL,
+        senha_hash VARCHAR(255) NOT NULL,
+        admin INT NOT NULL DEFAULT 0,
         criado_em DATETIME NOT NULL,
         visto_em DATETIME,
         situacao VARCHAR(20) NOT NULL DEFAULT 'gratis',
         pago_ate DATETIME NULL,
         progresso $texto,
         salvo_em DATETIME NULL
+    )$fim");
+    $p->exec("CREATE TABLE IF NOT EXISTS tentativas (
+        ip VARCHAR(64) NOT NULL,
+        tipo VARCHAR(20) NOT NULL,
+        quando DATETIME NOT NULL
     )$fim");
     $p->exec("CREATE TABLE IF NOT EXISTS config (
         id INT PRIMARY KEY,
@@ -84,10 +90,24 @@ function cliente_logado(): ?array {
 }
 
 function eh_admin(?array $c): bool {
-    global $C;
-    if (!$c) return false;
-    $lista = array_map('trim', explode(',', strtolower($C['admin_email'] ?? '')));
-    return in_array(strtolower($c['email']), $lista, true);
+    return $c !== null && (int)$c['admin'] === 1;
+}
+
+// Limite de tentativas erradas por IP (contra quem tenta adivinhar senhas)
+function ip(): string { return substr((string)($_SERVER['REMOTE_ADDR'] ?? '?'), 0, 64); }
+function checar_limite(string $tipo, int $max = 10, int $minutos = 15): void {
+    $s = db()->prepare('SELECT COUNT(*) FROM tentativas WHERE ip = ? AND tipo = ? AND quando > ?');
+    $s->execute([ip(), $tipo, gmdate('Y-m-d H:i:s', time() - $minutos * 60)]);
+    if ((int)$s->fetchColumn() >= $max) resp(['erro' => 'Muitas tentativas. Espere alguns minutos e tente de novo.'], 429);
+}
+function anotar_erro(string $tipo): void {
+    db()->prepare('INSERT INTO tentativas (ip, tipo, quando) VALUES (?, ?, ?)')->execute([ip(), $tipo, agora()]);
+    db()->prepare('DELETE FROM tentativas WHERE quando < ?')->execute([gmdate('Y-m-d H:i:s', time() - 86400)]);
+}
+function entrar_como(int $id): void {
+    session_regenerate_id(true);
+    $_SESSION['cliente'] = $id;
+    db()->prepare('UPDATE clientes SET visto_em = ? WHERE id = ?')->execute([agora(), $id]);
 }
 
 // Assinante em dia: situação "assinante" e a data de validade ainda não passou
@@ -98,7 +118,7 @@ function assinante(array $c): bool {
 
 function dados_cliente(array $c): array {
     return [
-        'nome' => $c['nome'], 'email' => $c['email'], 'foto' => $c['foto'],
+        'usuario' => $c['usuario'], 'email' => $c['email'], 'telefone' => $c['telefone'],
         'situacao' => $c['situacao'], 'pago_ate' => $c['pago_ate'],
         'assinante' => assinante($c), 'admin' => eh_admin($c),
         'progresso' => $c['progresso'] ? json_decode($c['progresso'], true) : null,

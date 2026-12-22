@@ -143,15 +143,31 @@ body[data-v=mar]{background:linear-gradient(light-dark(#0e7f97,#06384a),light-da
 <div class="acts"><button id="cnew">Nova grade</button><button id="chint" class="red">Dica <span class="pr">15</span></button></div></main></section>
 </div>
 <style>
-#conta{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:linear-gradient(#ffc936,#ff9f1c)}
-#conta>div{width:min(100%,420px);background:#fffaf0;color:#43200f;border-radius:24px;padding:28px 22px;text-align:center;box-shadow:0 10px 0 #0004}
-#conta h2{font-size:40px;line-height:1.05;margin:0 0 6px}#conta p{margin:0 0 20px}
-#gbtn{display:flex;justify-content:center;min-height:44px}#cerro{color:#b01d15;font-weight:800;min-height:24px;margin-top:12px}
-#fruitsl{display:flex;justify-content:center;gap:6px;margin:0 0 14px}#fruitsl .f{--r:46px;display:grid;place-items:center;font-family:"Lilita One"}
+#conta{position:fixed;inset:0;z-index:20;overflow-y:auto;display:grid;place-items:center;padding:20px 16px;background:linear-gradient(#ffc936,#ff9f1c)}
+#conta>div{width:min(100%,420px);background:#fffaf0;color:#43200f;border-radius:24px;padding:24px 20px;box-shadow:0 10px 0 #0004}
+#conta h2{font-size:38px;line-height:1.05;margin:0 0 6px;text-align:center}#ctxt{margin:0 0 16px;text-align:center}
+#fruitsl{display:flex;justify-content:center;gap:6px;margin:0 0 12px}#fruitsl .f{--r:44px;display:grid;place-items:center;font-family:"Lilita One"}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#f2e2c6;border-radius:14px;padding:4px;margin-bottom:6px}
+.tabs button{background:#0000;color:#7a4a26;box-shadow:none;min-height:44px}.tabs button[aria-selected=true]{background:#fff;color:#43200f;box-shadow:0 2px 0 #d9b98e}
+#conta form label{color:#43200f}#conta input{background:#fff;color:#43200f;border-color:#e6c99e}
+#conta form button[type=submit]{width:100%;margin-top:16px}
+.link{background:#0000!important;box-shadow:none!important;color:#7a4a26!important;text-decoration:underline;font:800 15px Nunito,sans-serif!important;width:100%;margin-top:6px}
+.dica{font-size:14px;color:#7a5a44;margin:2px 0 0}
+#cerro{color:#b01d15;font-weight:800;min-height:24px;margin-top:10px;text-align:center}
 </style>
 <section id="conta" hidden><div><div id="fruitsl" style="--f1:#ffb13d;--f2:#e86e00;--fi:#3b1a00"><span class="f">J</span><span class="f">O</span><span class="f">G</span><span class="f">O</span></div>
-<h2>Hora do Jogo</h2><p id="ctxt">Entre com sua conta Google para jogar. Seu progresso fica salvo, e você continua de onde parou em qualquer celular.</p>
-<div id="gbtn"></div><div id="cerro" role="alert"></div></div></section>
+<h2>Hora do Jogo</h2><p id="ctxt">Entre na sua conta para jogar. Seu progresso fica salvo, e você continua de onde parou em qualquer celular.</p>
+<div class="tabs" id="tabs" role="tablist"><button id="tEntrar" type="button" role="tab" aria-selected="true">Entrar</button><button id="tCriar" type="button" role="tab" aria-selected="false">Criar conta</button></div>
+<form id="fEntrar" novalidate><label for="lLogin">Usuário ou e-mail</label><input id="lLogin" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<label for="lSenha">Senha</label><input id="lSenha" type="password" autocomplete="current-password" required>
+<button type="submit">Entrar</button><button type="button" id="esqueci" class="link">Esqueci a senha</button></form>
+<form id="fCriar" novalidate hidden><label for="cUser">Usuário</label><input id="cUser" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required><p class="dica">De 3 a 20 letras ou números, sem espaço.</p>
+<label for="cEmail">E-mail</label><input id="cEmail" type="email" autocomplete="email" autocapitalize="none" required>
+<label for="cTel">Telefone com DDD</label><input id="cTel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 91234-5678" maxlength="16" required>
+<label for="cSenha">Senha</label><input id="cSenha" type="password" autocomplete="new-password" minlength="6" required><p class="dica">Pelo menos 6 caracteres.</p>
+<label for="cSenha2">Repita a senha</label><input id="cSenha2" type="password" autocomplete="new-password" required>
+<button type="submit">Criar conta</button></form>
+<div id="cerro" role="alert"></div></div></section>
 <dialog id="assine"><h2>Continue jogando</h2><p id="atxt"></p><p id="amsg" style="font-weight:800"></p><div class="two"><button id="aquero">Quero assinar</button><button class="alt" data-x>Agora não</button></div></dialog>
 <dialog id="levels"><h2>Escolha a fase</h2><div id="grid"></div><div class="two"><button id="new">Criar fase</button><button id="snd" class="alt"></button><button id="painel" class="alt" hidden>Painel</button><button id="sair" class="alt" hidden>Sair da conta</button><button class="alt" data-x>Fechar</button></div></dialog>
 <dialog id="make"><h2>Criar fase</h2><p>Escreva de 2 a 8 palavras. As letras da caixa são calculadas sozinhas.</p>
@@ -512,17 +528,25 @@ $('mhint').onclick=()=>{const w=M.ws.find(w=>!mf().includes(norm(w)));if(!w||S.c
 
 // ===== TELAS
 async function api(u,body){const o={credentials:'same-origin'};if(body){const t=JSON.stringify(body);Object.assign(o,{method:'POST',headers:{'Content-Type':'application/json','X-Hora':'1'},body:t,keepalive:t.length<60000})}
-  const r=await fetch('api/'+u,o),j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.erro||'Sem conexão com o servidor'),{status:r.status});return j}
+  const r=await fetch('api/'+u,o),j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.erro||'Sem conexão com o servidor'),{status:r.status,campo:j.campo});return j}
 function nsave(){clearTimeout(nt);if(NET.on&&NET.c&&NET.c.situacao!=='bloqueado')api('salvar.php',{progresso:S}).catch(()=>{})}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&nt)nsave()});
 async function conta(){let r;try{r=await api('eu.php')}catch(e){return}
-  NET.on=true;NET.cfg=r.config||NET.cfg;if(r.logado)entrou(r.cliente,true);else mostrarLogin(r.google_client_id)}
-function mostrarLogin(cid){$('conta').hidden=false;if(!cid){$('cerro').textContent='O login com Google ainda não foi configurado.';return}
-  const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onerror=()=>$('cerro').textContent='Não foi possível carregar o login do Google. Confira a internet.';
-  sc.onload=()=>{google.accounts.id.initialize({client_id:cid,callback:async g=>{$('cerro').textContent='Entrando…';try{const j=await api('login.php',{credencial:g.credential});entrou(j.cliente,false)}catch(e){$('cerro').textContent=e.message}}});
-    google.accounts.id.renderButton($('gbtn'),{theme:'filled_blue',size:'large',shape:'pill',text:'continue_with',locale:'pt-BR',width:280})};document.head.append(sc)}
+  NET.on=true;NET.cfg=r.config||NET.cfg;if(r.logado)entrou(r.cliente,true);else mostrarLogin()}
+function mostrarLogin(){$('conta').hidden=false}
+const aba=e=>{$('fEntrar').hidden=!e;$('fCriar').hidden=e;$('tEntrar').setAttribute('aria-selected',e);$('tCriar').setAttribute('aria-selected',!e);$('cerro').textContent=''};
+$('tEntrar').onclick=()=>aba(true);$('tCriar').onclick=()=>aba(false);
+$('esqueci').onclick=()=>{$('cerro').textContent='Fale com o administrador do jogo para receber uma senha nova.'};
+// telefone no formato (11) 91234-5678 enquanto digita
+$('cTel').oninput=e=>{const d=e.target.value.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').slice(0,11);e.target.value=d.length<3?d:`(${d.slice(0,2)}) ${d.length>10?d.slice(2,7)+'-'+d.slice(7):d.slice(2,6)+(d.length>6?'-'+d.slice(6):'')}`};
+async function enviar(f,url,dados){const b=f.querySelector('[type=submit]');b.disabled=true;$('cerro').textContent='Aguarde…';
+  try{const j=await api(url,dados);f.querySelectorAll('[type=password]').forEach(i=>i.value='');$('cerro').textContent='';entrou(j.cliente)}
+  catch(x){$('cerro').textContent=x.message;const m={usuario:'cUser',email:'cEmail',telefone:'cTel',senha:'cSenha'}[x.campo];if(m)$(m).focus()}finally{b.disabled=false}}
+$('fEntrar').onsubmit=e=>{e.preventDefault();if(!$('lLogin').value.trim()||!$('lSenha').value){$('cerro').textContent='Preencha o usuário e a senha.';return}enviar(e.target,'login.php',{login:$('lLogin').value,senha:$('lSenha').value})};
+$('fCriar').onsubmit=e=>{e.preventDefault();if($('cSenha').value!==$('cSenha2').value){$('cerro').textContent='As duas senhas não são iguais.';$('cSenha2').focus();return}
+  enviar(e.target,'cadastro.php',{usuario:$('cUser').value,email:$('cEmail').value,telefone:$('cTel').value,senha:$('cSenha').value})};
 function entrou(c,antes){NET.c=c;$('conta').hidden=true;$('sair').hidden=false;$('painel').hidden=!c.admin;
-  if(c.situacao==='bloqueado'){$('conta').hidden=false;$('gbtn').innerHTML='';$('ctxt').textContent='Sua conta está bloqueada. Fale com o administrador do jogo.';$('cerro').textContent='';return}
+  if(c.situacao==='bloqueado'){$('conta').hidden=false;['tabs','fEntrar','fCriar'].forEach(i=>$(i).hidden=true);$('ctxt').textContent='Sua conta está bloqueada. Fale com o administrador do jogo.';$('cerro').textContent='';return}
   // o progresso salvo na conta vale mais que o deste aparelho; conta nova recebe o progresso daqui
   if(c.progresso){Object.assign(S,c.progresso);try{localStorage.feiraDeLetras=JSON.stringify(S)}catch(e){}load(S.cur);rload(S.r.cur);cload(S.c.cur);S.m.lvl=S.m.lvl||null;mload();show()}else nsave()}
 const travado=()=>NET.on&&!(NET.c&&NET.c.assinante)&&(S.m.n||1)>NET.cfg.fases_gratis;
