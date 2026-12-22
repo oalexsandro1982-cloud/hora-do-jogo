@@ -142,7 +142,18 @@ body[data-v=mar]{background:linear-gradient(light-dark(#0e7f97,#06384a),light-da
 <section id="caca" hidden><main><h2 id="cname" class="nm"></h2><div id="soup"></div><div class="say" role="status"></div><div id="list"></div>
 <div class="acts"><button id="cnew">Nova grade</button><button id="chint" class="red">Dica <span class="pr">15</span></button></div></main></section>
 </div>
-<dialog id="levels"><h2>Escolha a fase</h2><div id="grid"></div><div class="two"><button id="new">Criar fase</button><button id="snd" class="alt"></button><button class="alt" data-x>Fechar</button></div></dialog>
+<style>
+#conta{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:linear-gradient(#ffc936,#ff9f1c)}
+#conta>div{width:min(100%,420px);background:#fffaf0;color:#43200f;border-radius:24px;padding:28px 22px;text-align:center;box-shadow:0 10px 0 #0004}
+#conta h2{font-size:40px;line-height:1.05;margin:0 0 6px}#conta p{margin:0 0 20px}
+#gbtn{display:flex;justify-content:center;min-height:44px}#cerro{color:#b01d15;font-weight:800;min-height:24px;margin-top:12px}
+#fruitsl{display:flex;justify-content:center;gap:6px;margin:0 0 14px}#fruitsl .f{--r:46px;display:grid;place-items:center;font-family:"Lilita One"}
+</style>
+<section id="conta" hidden><div><div id="fruitsl" style="--f1:#ffb13d;--f2:#e86e00;--fi:#3b1a00"><span class="f">J</span><span class="f">O</span><span class="f">G</span><span class="f">O</span></div>
+<h2>Hora do Jogo</h2><p id="ctxt">Entre com sua conta Google para jogar. Seu progresso fica salvo, e você continua de onde parou em qualquer celular.</p>
+<div id="gbtn"></div><div id="cerro" role="alert"></div></div></section>
+<dialog id="assine"><h2>Continue jogando</h2><p id="atxt"></p><p id="amsg" style="font-weight:800"></p><div class="two"><button id="aquero">Quero assinar</button><button class="alt" data-x>Agora não</button></div></dialog>
+<dialog id="levels"><h2>Escolha a fase</h2><div id="grid"></div><div class="two"><button id="new">Criar fase</button><button id="snd" class="alt"></button><button id="painel" class="alt" hidden>Painel</button><button id="sair" class="alt" hidden>Sair da conta</button><button class="alt" data-x>Fechar</button></div></dialog>
 <dialog id="make"><h2>Criar fase</h2><p>Escreva de 2 a 8 palavras. As letras da caixa são calculadas sozinhas.</p>
 <label for="mname">Nome da fase</label><input id="mname" maxlength="22" placeholder="Minha fase">
 <label for="mwords">Palavras, separadas por espaço ou vírgula</label><textarea id="mwords" rows="3" placeholder="bolo, lobo, bola"></textarea>
@@ -170,7 +181,9 @@ const EXTRA=new Set(norm('gata tao roma mora armo ramo oma malo mola lama rota t
 const FRUITS=[['#ffb13d','#e86e00','#3b1a00'],['#ff7263','#bf1f1b','#fff'],['#e9f066','#9cc21c','#26380a'],['#b07ae0','#61308f','#fff']];
 let S={coins:60,cur:0,done:[],found:{},open:{},bonus:{},mine:[],sound:true,draft:['',''],r:{cur:0,found:{},tip:{}},c:{cur:0,seed:1,found:[],tip:[]},m:{n:1,used:[],found:{},tip:{},lay:{}}};let view='home';
 try{Object.assign(S,JSON.parse(localStorage.feiraDeLetras||'{}'))}catch(e){}
-const save=()=>{try{localStorage.feiraDeLetras=JSON.stringify(S)}catch(e){}};
+// Conta do cliente (só quando o jogo está na hospedagem com o servidor; sem ele, joga sem conta)
+const NET={on:false,c:null,cfg:{preco:4.9,fases_gratis:12}};let nt=0;
+const save=()=>{try{localStorage.feiraDeLetras=JSON.stringify(S)}catch(e){}if(NET.on&&NET.c){clearTimeout(nt);nt=setTimeout(nsave,1500)}};
 const all=()=>[...LEVELS,...S.mine];
 let L,words,rack=[],sel=[],drag=false,moved=false,key;
 let ac;const beep=(...f)=>{if(!S.sound)return;try{ac=ac||new AudioContext();f.forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.value=h;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)})}catch(e){}};
@@ -455,6 +468,7 @@ function mtake(p){p.forEach(i=>mt[i]&&mt[i].n--);const need=mneed();
 const mneed=()=>M.ws.map(norm).filter(w=>!mf().includes(w)),mlays=()=>S.m.lay||(S.m.lay={});
 const mf=()=>S.m.found[mk]||(S.m.found[mk]=[]),mtp=()=>S.m.tip[mk]||(S.m.tip[mk]={});
 function mload(){
+  if(travado()){if(view==='mar')assine();return}
   if(!S.m.n)S.m={n:1,used:[],found:{},tip:{},lay:{}};
   let L=S.m.lvl;if(!L||L.N!==S.m.n||!mlays()['m|'+L.N+'|'+L.b]){const v=mgen(S.m.n);if(!v)return;
     S.m.found={};S.m.tip={};S.m.lay={};S.m.used.push(v.b);if(S.m.used.length>800)S.m.used.splice(0,200);L=S.m.lvl={N:v.N,b:v.b,ws:v.ws};S.m.lay['m|'+v.N+'|'+v.b]=v.g}
@@ -497,13 +511,33 @@ $('mhint').onclick=()=>{const w=M.ws.find(w=>!mf().includes(norm(w)));if(!w||S.c
   if(o[k]>=k.length){mf().push(k);mtake([]);mtiles();say('Palavra completa: −15 moedas')}else say('Letra revelada: −15 moedas');beep(440,554);fly('−15');mend()};
 
 // ===== TELAS
+async function api(u,body){const o={credentials:'same-origin'};if(body){const t=JSON.stringify(body);Object.assign(o,{method:'POST',headers:{'Content-Type':'application/json','X-Hora':'1'},body:t,keepalive:t.length<60000})}
+  const r=await fetch('api/'+u,o),j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.erro||'Sem conexão com o servidor'),{status:r.status});return j}
+function nsave(){clearTimeout(nt);if(NET.on&&NET.c&&NET.c.situacao!=='bloqueado')api('salvar.php',{progresso:S}).catch(()=>{})}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&nt)nsave()});
+async function conta(){let r;try{r=await api('eu.php')}catch(e){return}
+  NET.on=true;NET.cfg=r.config||NET.cfg;if(r.logado)entrou(r.cliente,true);else mostrarLogin(r.google_client_id)}
+function mostrarLogin(cid){$('conta').hidden=false;if(!cid){$('cerro').textContent='O login com Google ainda não foi configurado.';return}
+  const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onerror=()=>$('cerro').textContent='Não foi possível carregar o login do Google. Confira a internet.';
+  sc.onload=()=>{google.accounts.id.initialize({client_id:cid,callback:async g=>{$('cerro').textContent='Entrando…';try{const j=await api('login.php',{credencial:g.credential});entrou(j.cliente,false)}catch(e){$('cerro').textContent=e.message}}});
+    google.accounts.id.renderButton($('gbtn'),{theme:'filled_blue',size:'large',shape:'pill',text:'continue_with',locale:'pt-BR',width:280})};document.head.append(sc)}
+function entrou(c,antes){NET.c=c;$('conta').hidden=true;$('sair').hidden=false;$('painel').hidden=!c.admin;
+  if(c.situacao==='bloqueado'){$('conta').hidden=false;$('gbtn').innerHTML='';$('ctxt').textContent='Sua conta está bloqueada. Fale com o administrador do jogo.';$('cerro').textContent='';return}
+  // o progresso salvo na conta vale mais que o deste aparelho; conta nova recebe o progresso daqui
+  if(c.progresso){Object.assign(S,c.progresso);try{localStorage.feiraDeLetras=JSON.stringify(S)}catch(e){}load(S.cur);rload(S.r.cur);cload(S.c.cur);S.m.lvl=S.m.lvl||null;mload();show()}else nsave()}
+const travado=()=>NET.on&&!(NET.c&&NET.c.assinante)&&(S.m.n||1)>NET.cfg.fases_gratis;
+function assine(){$('atxt').textContent=`As primeiras ${NET.cfg.fases_gratis} fases da Beira-mar são grátis. Para continuar, assine por R$ ${NET.cfg.preco.toFixed(2).replace('.',',')} por mês.`;$('amsg').textContent='';if(!$('assine').open)$('assine').showModal()}
+$('aquero').onclick=()=>{$('amsg').textContent='O pagamento será ligado em breve. Por enquanto, fale com o administrador do jogo para liberar sua conta.'};
+$('assine').addEventListener('close',()=>{if(view==='mar'&&travado())go('home')});
+$('sair').onclick=async()=>{nsave();try{await api('sair.php',{})}catch(e){}try{localStorage.removeItem('feiraDeLetras')}catch(e){}location.reload()};
+$('painel').onclick=()=>{location.href='admin/'};
 function show(){
   const h=location.hash.slice(1);view=GAMES[h]?h:'home';document.body.dataset.v=view;
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());
   for(const v of['home','caixa','roda','caca','mar'])$(v).hidden=v!==view;
   $('back').hidden=$('menu').hidden=view==='home';$('title').textContent=view==='home'?'Hora do Jogo':GAMES[view].t;
   document.querySelectorAll('[data-p]').forEach(e=>{if(e.dataset.p==='mar'){e.textContent=`Fase ${S.m.n||1} · sem fim`;return}const l=GAMES[e.dataset.p].ls();e.textContent=`${l.filter(x=>S.done.includes(x[1])).length} de ${l.length} fases`});
-  if(view==='caixa'){draw();mark()}if(view==='roda')rdraw();if(view==='mar'){mdraw();mmark()}coins()}
+  if(view==='caixa'){draw();mark()}if(view==='roda')rdraw();if(view==='mar'){mdraw();mmark();if(travado())assine()}coins()}
 addEventListener('hashchange',show);
 const go=v=>{if(location.hash.slice(1)!==v)location.hash=v;show()};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$('back').onclick=()=>go('home');
@@ -511,5 +545,6 @@ rload(S.r.cur);cload(S.c.cur);mload();show();
 const ro3=new ResizeObserver(()=>{if(view==='mar')mdraw()});ro3.observe($('pyr'));
 const ro2=new ResizeObserver(()=>{if(view==='roda')rdraw()});ro2.observe($('cross'));
 load(S.cur);
+conta();
 const ro=new ResizeObserver(()=>{draw();mark()});ro.observe($('board'));document.fonts?.ready.then(mark);
 }</script></body></html>

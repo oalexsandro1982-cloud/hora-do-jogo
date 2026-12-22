@@ -1,0 +1,73 @@
+# Envia o jogo para a hospedagem Hostoo por FTP a cada atualização.
+# Os dados de acesso ficam como segredos do repositório (Settings > Secrets and variables > Actions),
+# e ninguém os vê depois de salvos.
+name: Enviar para a Hostoo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+concurrency:
+  group: enviar-hostoo
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Confere se os segredos já foram cadastrados
+        id: segredos
+        env:
+          FTP_SENHA: ${{ secrets.FTP_SENHA }}
+          DB_SENHA: ${{ secrets.DB_SENHA }}
+        run: |
+          if [ -z "$FTP_SENHA" ] || [ -z "$DB_SENHA" ]; then
+            echo "Faltam segredos (FTP_SENHA ou DB_SENHA). Nada foi enviado."
+            echo "ok=nao" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=sim" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Cria a configuração do servidor
+        if: steps.segredos.outputs.ok == 'sim'
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_NOME: ${{ secrets.DB_NOME }}
+          DB_USUARIO: ${{ secrets.DB_USUARIO }}
+          DB_SENHA: ${{ secrets.DB_SENHA }}
+          GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
+          ADMIN_EMAIL: ${{ vars.ADMIN_EMAIL }}
+        run: |
+          php -r '
+            $host = getenv("DB_HOST") ?: "localhost";
+            $c = [
+              "dsn" => "mysql:host=" . $host . ";dbname=" . getenv("DB_NOME") . ";charset=utf8mb4",
+              "db_usuario" => getenv("DB_USUARIO"),
+              "db_senha" => getenv("DB_SENHA"),
+              "google_client_id" => getenv("GOOGLE_CLIENT_ID"),
+              "admin_email" => getenv("ADMIN_EMAIL"),
+            ];
+            file_put_contents("api/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");
+          '
+          php -l api/config.php
+
+      - name: Envia por FTP
+        if: steps.segredos.outputs.ok == 'sim'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_SENHA }}
+          server-dir: ${{ vars.FTP_PASTA || 'public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            supabase/**
+            CNAME
+            .nojekyll
+            README.md
+            api/config.exemplo.php

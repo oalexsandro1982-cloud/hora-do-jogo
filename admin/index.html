@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Painel do Hora do Jogo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6e3,#1d130c);--card:light-dark(#fff,#2c1f15);--ink:light-dark(#43200f,#fff1d6);--mute:light-dark(#7a5a44,#c9ad94);--line:light-dark(#f0dcc0,#4a3526);--green:#1c7a43;--red:#c62f26;--gold:#ffc936}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,b.t,button{font-family:"Lilita One",Nunito,sans-serif;font-weight:400}
+button{border:0;color:#fff;background:var(--green);min-height:44px;padding:8px 14px;border-radius:12px;font-size:16px;cursor:pointer;box-shadow:0 3px 0 #0f4f2a}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #0f4f2a}
+button.red{background:var(--red);box-shadow:0 3px 0 #85160f}button.alt{background:#7a4a26;box-shadow:0 3px 0 #4c2a11}
+:focus-visible{outline:3px solid #1c4fc4;outline-offset:2px}
+input{font:600 16px Nunito,sans-serif;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;width:100%}
+header{background:repeating-linear-gradient(90deg,var(--red) 0 40px,#fff3df 40px 80px);padding:12px}
+header div{max-width:1000px;margin:auto;background:#43200f;color:#fff3df;border-radius:16px;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(22px,5vw,30px);line-height:1.05;flex:1}
+header a{color:var(--gold);font-weight:800}
+main{max-width:1000px;margin:auto;padding:18px 16px 40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><div><h1>Painel do Hora do Jogo</h1><a href="../">Voltar ao jogo</a></div></header>
+<main>
+<style>
+#aviso{background:var(--card);border-radius:16px;padding:18px;font-weight:800}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.nums div{background:var(--card);border-radius:16px;padding:14px 16px;border-bottom:5px solid var(--line)}
+.nums b{display:block;font-size:36px;line-height:1.1}.nums span{color:var(--mute)}
+.nums .on{border-color:var(--green)}
+form{background:var(--card);border-radius:16px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end;margin-bottom:18px}
+form h2,form p{grid-column:1/-1;margin:0}form h2{font-size:24px}form p{color:var(--mute)}
+label{font-weight:800;display:grid;gap:4px}
+#ok{color:var(--green);font-weight:800}
+</style>
+<div id="aviso" role="status">Carregando…</div>
+<div id="tudo" hidden>
+<div class="nums" id="nums"></div>
+<form id="cfg"><h2>Assinatura</h2><p>Preço por mês e quantas fases da Beira-mar o cliente joga de graça.</p>
+<label for="preco">Preço por mês (R$)<input id="preco" type="number" min="0" step="0.10" inputmode="decimal"></label>
+<label for="fases">Fases grátis<input id="fases" type="number" min="0" step="1" inputmode="numeric"></label>
+<button type="submit">Salvar</button><span id="ok" role="status"></span></form>
+<style>
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.bar input{flex:1 1 220px}
+.bar button{background:#fff0;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#lista{display:grid;gap:12px}
+.cli{background:var(--card);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center}
+.cli h3{margin:0;font-size:18px;line-height:1.2;overflow-wrap:anywhere}.cli small{color:var(--mute);display:block;overflow-wrap:anywhere}
+.tag{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.tag.assinante{background:#d6f2df;color:#0f4f2a}.tag.gratis{background:#fff0c9;color:#6b4a00}.tag.bloqueado{background:#fbd3cf;color:#85160f}.tag.vencido{background:#e8ddd3;color:#5b4433}
+.info{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute)}.info b{color:var(--ink)}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.acts button{flex:1 1 140px}
+#vazio{background:var(--card);border-radius:16px;padding:18px;color:var(--mute)}
+</style>
+<div class="bar"><input id="busca" type="search" placeholder="Buscar por nome ou e-mail" aria-label="Buscar cliente">
+<button data-f="todos" aria-pressed="true">Todos</button><button data-f="assinante" aria-pressed="false">Assinantes</button><button data-f="gratis" aria-pressed="false">Grátis</button><button data-f="bloqueado" aria-pressed="false">Bloqueados</button></div>
+<div id="lista"></div><p id="vazio" hidden>Nenhum cliente encontrado.</p>
+</div>
+</main>
+<script>{
+const $=i=>document.getElementById(i),esc=v=>String(v??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+let D=null,filtro='todos';
+async function api(body){const o={credentials:'same-origin'};if(body)Object.assign(o,{method:'POST',headers:{'Content-Type':'application/json','X-Hora':'1'},body:JSON.stringify(body)});
+  const r=await fetch('../api/admin.php',o),j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.erro||'Sem conexão com o servidor'),{status:r.status});return j}
+// datas do servidor vêm em UTC; mostra no horário do aparelho
+const dt=s=>s?new Date(s.replace(' ','T')+'Z'):null;
+const quando=s=>{const d=dt(s);if(!d)return 'nunca';const m=(Date.now()-d)/6e4;if(m<2)return 'agora';if(m<60)return `há ${m|0} min`;if(m<1440)return `há ${m/60|0} h`;return d.toLocaleDateString('pt-BR')};
+const dia=s=>{const d=dt(s);return d?d.toLocaleDateString('pt-BR'):'—'};
+function sit(c){if(c.situacao==='bloqueado')return['bloqueado','Bloqueado'];if(c.situacao==='assinante')return c.assinante?['assinante','Assinante']:['vencido','Assinatura vencida'];return['gratis','Grátis']}
+function draw(){
+  const cs=D.clientes,h=Date.now(),ativos=cs.filter(c=>{const d=dt(c.visto_em);return d&&h-d<864e5}).length;
+  $('nums').innerHTML=[['Clientes',cs.length,''],['Assinantes em dia',cs.filter(c=>c.assinante).length,'on'],['Jogaram hoje',ativos,''],['Bloqueados',cs.filter(c=>c.situacao==='bloqueado').length,'']].map(([t,v,k])=>`<div class="${k}"><b class="t">${v}</b><span>${t}</span></div>`).join('');
+  const q=$('busca').value.trim().toLowerCase(),ls=cs.filter(c=>(filtro==='todos'||(filtro==='assinante'?c.situacao==='assinante':c.situacao===filtro))&&(!q||(c.nome||'').toLowerCase().includes(q)||c.email.toLowerCase().includes(q)));
+  $('vazio').hidden=ls.length>0;
+  $('lista').innerHTML=ls.map(c=>{const[k,t]=sit(c);return `<article class="cli"><div><h3>${esc(c.nome||'Sem nome')}</h3><small>${esc(c.email)}</small></div><span class="tag ${k}">${t}</span>
+    <div class="info"><span>Beira-mar: <b>fase ${c.fase_beira_mar}</b></span><span>Moedas: <b>${c.moedas}</b></span><span>Último acesso: <b>${quando(c.visto_em)}</b></span><span>Assinatura até: <b>${c.situacao==='assinante'?dia(c.pago_ate):'—'}</b></span><span>Cliente desde: <b>${dia(c.criado_em)}</b></span></div>
+    <div class="acts"><button data-id="${c.id}" data-a="assinante" data-d="30">Liberar 30 dias</button>${c.situacao==='assinante'?`<button class="alt" data-id="${c.id}" data-a="gratis">Tirar assinatura</button>`:''}${c.situacao==='bloqueado'?`<button class="alt" data-id="${c.id}" data-a="gratis">Desbloquear</button>`:`<button class="red" data-id="${c.id}" data-a="bloqueado">Bloquear</button>`}</div></article>`}).join('');
+}
+async function carregar(body){try{D=await api(body);$('aviso').hidden=true;$('tudo').hidden=false;if(!body||body.acao==='config'){$('preco').value=D.config.preco.toFixed(2);$('fases').value=D.config.fases_gratis}draw()}
+  catch(e){$('aviso').hidden=false;$('aviso').textContent=e.status===403?'Este painel é só do administrador. Entre no jogo com a conta Google de administrador e volte aqui.':e.message}}
+$('lista').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const c=D.clientes.find(x=>x.id==b.dataset.id);
+  if(b.dataset.a==='bloqueado'&&!confirmar(b,`Bloquear ${c.nome||c.email}?`))return;b.disabled=true;carregar({acao:'mudar',id:+b.dataset.id,situacao:b.dataset.a,dias:+(b.dataset.d||30)})};
+// confirmação no próprio botão: o primeiro toque pede confirmação, o segundo confirma
+function confirmar(b,t){if(b.dataset.ok)return true;b.dataset.ok=1;b.textContent='Toque de novo para bloquear';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='Bloquear'}},4000);return false}
+$('cfg').onsubmit=async e=>{e.preventDefault();$('ok').textContent='';await carregar({acao:'config',preco:+$('preco').value,fases_gratis:+$('fases').value});$('ok').textContent='Salvo'};
+$('busca').oninput=()=>D&&draw();
+document.querySelector('.bar').onclick=e=>{const b=e.target.closest('button[data-f]');if(!b)return;filtro=b.dataset.f;document.querySelectorAll('.bar button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+carregar();
+}</script>
+</body></html>

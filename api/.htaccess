@@ -1,0 +1,11 @@
+# A configuração nunca é servida pela web
+<Files "config.php">
+  Require all denied
+</Files>
+<Files "config.exemplo.php">
+  Require all denied
+</Files>
+<Files "base.php">
+  Require all denied
+</Files>
+Options -Indexes
