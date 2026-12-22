@@ -528,7 +528,7 @@ $('mhint').onclick=()=>{const w=M.ws.find(w=>!mf().includes(norm(w)));if(!w||S.c
 
 // ===== TELAS
 async function api(u,body){const o={credentials:'same-origin'};if(body){const t=JSON.stringify(body);Object.assign(o,{method:'POST',headers:{'Content-Type':'application/json','X-Hora':'1'},body:t,keepalive:t.length<60000})}
-  const r=await fetch('api/'+u,o),j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.erro||'Sem conexão com o servidor'),{status:r.status,campo:j.campo});return j}
+  const r=await fetch('api/'+u,o),json=(r.headers.get('content-type')||'').includes('application/json'),j=json?await r.json().catch(()=>({})):{};if(!json)throw Object.assign(new Error('Sem conexão com o servidor'),{status:r.status});if(!r.ok)throw Object.assign(new Error(j.erro||'Sem conexão com o servidor'),{status:r.status,campo:j.campo});return j}
 function nsave(){clearTimeout(nt);if(NET.on&&NET.c&&NET.c.situacao!=='bloqueado')api('salvar.php',{progresso:S}).catch(()=>{})}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&nt)nsave()});
 async function conta(){let r;try{r=await api('eu.php')}catch(e){return}
